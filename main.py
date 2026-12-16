@@ -46,18 +46,27 @@ async def health():
 
 async def get_candles(symbol, timeframe):
     url = f"{API}/{symbol}/ohlc"
+
     async with httpx.AsyncClient(timeout=25) as client:
         response = await client.get(
             url,
-            params={"interval": timeframe, "limit": 5}
+            params={"interval": timeframe, "limit": 100}
         )
         response.raise_for_status()
         data = response.json()
-        bars = data.get("bars", [])
-        closed = [bar for bar in bars if not bar.get("isOpen", False)]
-        if not closed:
-            return None
-        return closed[0]
+
+    bars = data.get("bars", [])
+    closed = [
+        bar for bar in bars
+        if not bar.get("isOpen", False)
+    ]
+
+    closed.sort(
+        key=lambda bar: bar.get("openTime", 0),
+        reverse=True
+    )
+
+    return closed
 
 async def run_scan():
     results = []
