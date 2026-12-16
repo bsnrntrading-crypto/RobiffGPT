@@ -7,6 +7,16 @@ from fastapi.responses import HTMLResponse
 app = FastAPI(title="RobiffGPT")
 
 TOKEN = os.getenv("TELEGRAM_BOT_TOKEN", "")
+BASE_URL = os.getenv("APP_BASE_URL", "").rstrip("/")
+
+@app.on_event("startup")
+async def connect_telegram():
+    if TOKEN and BASE_URL:
+        async with httpx.AsyncClient() as client:
+            await client.post(
+                f"https://api.telegram.org/bot{TOKEN}/setWebhook",
+                json={"url": BASE_URL + "/telegram/webhook"}
+            )
 
 @app.get("/", response_class=HTMLResponse)
 async def home():
@@ -17,8 +27,7 @@ async def home():
     <h3>Forex & Gold Scanner</h3>
     <p>Status: Online</p>
     <p>Markets: Forex + XAUUSD</p>
-    <p>Strategy: 4H SNR → FVG → MSS → Sweep → IFVG</p>
-    <p>Live signals: Coming soon</p>
+    <p>Live scanning: Coming soon</p>
     </body>
     </html>
     """
@@ -36,11 +45,11 @@ async def telegram(request: Request):
 
     if TOKEN and chat_id:
         if command.startswith("/start"):
-            reply = "Welcome to RobiffGPT! 🤖"
+            reply = "Welcome to RobiffGPT! Telegram connected."
         elif command.startswith("/status"):
             reply = "RobiffGPT is online. Scanner setup is in progress."
         elif command.startswith("/scan"):
-            reply = "Market scanning is not activated yet."
+            reply = "Live market scanning is coming soon."
         else:
             reply = "Commands: /start /status /scan"
 
@@ -51,3 +60,5 @@ async def telegram(request: Request):
             )
 
     return {"ok": True}
+
+    
