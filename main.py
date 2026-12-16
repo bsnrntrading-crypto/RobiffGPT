@@ -68,31 +68,40 @@ async def get_candles(symbol, timeframe):
 
     return closed
 
+
 async def run_scan():
     results = []
+
     for symbol in ["EURUSD", "XAUUSD"]:
         results.append(f"\n{symbol}")
+
         for timeframe in ["5m", "15m", "30m", "1h", "4h"]:
             try:
-                candle = await get_candles(symbol, timeframe)
-                if candle:
+                candles = await get_candles(symbol, timeframe)
+
+                if candles:
+                    candle = candles[0]
                     results.append(
-                        f"{timeframe}: O {candle['open']} "
-                        f"H {candle['high']} L {candle['low']} "
-                        f"C {candle['close']}"
+                        f"{timeframe}: "
+                        f"O {candle['open']} "
+                        f"H {candle['high']} "
+                        f"L {candle['low']} "
+                        f"C {candle['close']} "
+                        f"(History: {len(candles)} candles)"
                     )
                 else:
-                    results.append(f"{timeframe}: No closed candle")
-            except Exception:
+                    results.append(f"{timeframe}: No closed candles")
+
+            except Exception as error:
                 results.append(f"{timeframe}: Data unavailable")
 
     return (
         "ROBIFFGPT MARKET SCAN\n"
         + "\n".join(results)
         + "\n\nDecision: WAIT\n"
-        "This is candle data only. Strategy confirmation "
-        "is not implemented yet."
+        "Candle history loaded. Strategy detection is next."
     )
+
 
 @app.post("/telegram/webhook")
 async def telegram(request: Request):
