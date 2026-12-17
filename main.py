@@ -338,6 +338,13 @@ async def automatic_scanner():
     while True:
         try:
             report = await run_scan()
+
+if "SIGNAL: BUY" in report or "SIGNAL: SELL" in report:
+    if CHAT_ID:
+        await send_message(
+            CHAT_ID,
+            "ROBIFFGPT AUTOMATIC ALERT\n\n" + report
+        )
             print(report)
 
         except Exception as error:
