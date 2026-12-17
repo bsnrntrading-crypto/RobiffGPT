@@ -345,6 +345,8 @@ async def telegram(request: Request):
     if TOKEN and chat_id:
         if command.startswith("/start"):
             reply = "Welcome to RobiffGPT! Telegram connected."
+            elif command.startswith("/id"):
+    reply = f"Your Telegram chat ID: {chat_id}"
         elif command.startswith("/status"):
             reply = "RobiffGPT is online. Manual scanning is enabled."
         elif command.startswith("/scan"):
