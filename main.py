@@ -317,6 +317,7 @@ async def run_scan():
             results.append(f"\n{symbol} - {direction}")
 
             for name, passed in checks:
+                
                 status = "PASS" if passed else "WAIT"
                 results.append(f"{name}: {status}")
 
@@ -325,7 +326,7 @@ async def run_scan():
             else:
                 results.append("SIGNAL: WAIT")
 
-                except Exception as error:
+        except Exception as error:
             results.append(
                 f"\n{symbol}: {type(error).__name__}: {error}"
             )
@@ -338,6 +339,7 @@ async def telegram(request: Request):
     data = await request.json()
     msg = data.get("message", {})
     chat_id = (msg.get("chat") or {}).get("id")
+
     command = (msg.get("text") or "").strip()
 
     if TOKEN and chat_id:
