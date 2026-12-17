@@ -343,12 +343,27 @@ async def automatic_scanner():
 
             print(report)
 
+            
             if "SIGNAL: BUY" in report or "SIGNAL: SELL" in report:
-                if CHAT_ID:
-                    await send_message(
-                        CHAT_ID,
-                        "ROBIFFGPT AUTOMATIC ALERT\n\n" + report
+                history = load_history()
+
+                signal_key = report.strip()
+
+                if signal_key not in previous_signals:
+                    previous_signals.add(signal_key)
+
+                    history.append(
+                        f"{signal_key}"
                     )
+
+                    save_history(history)
+
+                    if CHAT_ID:
+                        await send_message(
+                            CHAT_ID,
+                            "ROBIFFGPT AUTOMATIC ALERT\n\n" + report
+                        )
+
 
 
         except Exception as error:
