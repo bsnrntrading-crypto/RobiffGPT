@@ -334,6 +334,16 @@ async def run_scan():
 
     return "\n".join(results)
 
+async def automatic_scanner():
+    while True:
+        try:
+            report = await run_scan()
+            print(report)
+
+        except Exception as error:
+            print(f"Scanner error: {error}")
+
+        await asyncio.sleep(300)
 
 @app.post("/telegram/webhook")
 async def telegram(request: Request):
