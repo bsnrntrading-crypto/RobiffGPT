@@ -340,7 +340,10 @@ async def automatic_scanner():
     while True:
         try:
             report = await run_scan()
-
+scan_time = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
+history = load_history()
+history.append(f"[{scan_time}]\n{report}")
+save_history(history)
 
             print(report)
 
