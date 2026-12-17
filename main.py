@@ -208,30 +208,36 @@ def detect_sweep(candles):
 
 
 def detect_ifvg(candles):
-    if len(candles) < 4:
+    if len(candles) < 5:
         return None
 
     bars = list(reversed(candles))
-    latest = bars[-1]
-    close = float(latest["close"])
 
-    for i in range(len(bars) - 2, 0, -1):
-        first = bars[i-1]
-        third = bars[i+1]
+    previous = bars[-2]
+    latest = bars[-1]
+
+    previous_close = float(previous["close"])
+    latest_close = float(latest["close"])
+
+    start = max(2, len(bars) - 22)
+
+    for i in range(len(bars) - 3, start - 1, -1):
+        first = bars[i-2]
+        third = bars[i]
 
         first_high = float(first["high"])
         first_low = float(first["low"])
         third_high = float(third["high"])
         third_low = float(third["low"])
 
-        # Bearish FVG inverted upward = bullish IFVG
+        # Bearish FVG inverted upward = BUY
         if third_high < first_low:
-            if close > first_low:
+            if previous_close <= first_low and latest_close > first_low:
                 return "BUY"
 
-        # Bullish FVG inverted downward = bearish IFVG
+        # Bullish FVG inverted downward = SELL
         if third_low > first_high:
-            if close < first_high:
+            if previous_close >= first_high and latest_close < first_high:
                 return "SELL"
 
     return None
