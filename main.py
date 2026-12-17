@@ -394,6 +394,17 @@ async def telegram(request: Request):
         elif command.startswith("/id"):
             reply = f"Your Telegram chat ID: {chat_id}"
 
+
+        elif command.startswith("/history"):
+            history = load_history()
+
+            if history:
+                reply = "ROBIFFGPT SIGNAL HISTORY\n\n"
+                reply += "\n\n".join(history[-10:])
+            else:
+                reply = "No previous signals recorded yet."
+
+        
         elif command.startswith("/status"):
             reply = "RobiffGPT is online. Manual scanning is enabled."
 
