@@ -6,7 +6,7 @@ from fastapi import FastAPI, Request
 from fastapi.responses import HTMLResponse
 
 app = FastAPI(title="RobiffGPT")
-
+previous_signals = set()
 TOKEN = os.getenv("TELEGRAM_BOT_TOKEN", "")
 BASE_URL = os.getenv("APP_BASE_URL", "").rstrip("/")
 API = "https://biquote.io/api"
