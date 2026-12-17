@@ -317,7 +317,7 @@ async def run_scan():
         )
 
         active_macro = get_active_macro()
-macro_ok = bool(active_macro)
+        macro_ok = bool(active_macro)
 
         sweep = detect_sweep(m5)
         sweep_ok = bool(direction and sweep == direction)
