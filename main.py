@@ -141,16 +141,27 @@ def detect_mss(candles):
 
     return None
 
+MACRO_WINDOWS = [
+    ("London Macro 1", "02:33", "03:00"),
+    ("London Macro 2", "04:03", "04:30"),
+    ("NY Pre-market", "08:50", "09:10"),
+    ("NY Macro 1", "09:50", "10:10"),
+    ("NY Macro 2", "10:50", "11:10"),
+    ("NY Lunch", "11:50", "12:10"),
+    ("NY PM", "13:10", "13:40"),
+    ("Last Hour", "15:15", "15:45"),
+]
 
-def in_macro_time():
+def get_active_macro():
     now = datetime.now(NY_ZONE)
     current = now.strftime("%H:%M")
 
-    return any(
-        start <= current < end
-        for start, end in MACRO_WINDOWS
-    )
+    for name, start, end in MACRO_WINDOWS:
+        if start <= current < end:
+            return name
 
+    return None
+    
 
 def detect_fvg(candles):
     if len(candles) < 3:
@@ -247,45 +258,54 @@ def detect_ifvg(candles):
 
 
 
+
 async def run_scan():
-    results = ["ROBIFFGPT STRATEGY SCAN"]
+    results = ["ROBIFFGPT XAUUSD STRATEGY SCAN"]
 
-    for symbol in ["EURUSD", "XAUUSD"]:
-        try:
-            h4 = await get_candles(symbol, "4h")
-            h1 = await get_candles(symbol, "1h")
-            m30 = await get_candles(symbol, "30m")
-            m15 = await get_candles(symbol, "15m")
-            m5 = await get_candles(symbol, "5m")
+    symbol = "XAUUSD"
 
-            if not all([h4, h1, m30, m15, m5]):
-                results.append(f"\n{symbol}: WAIT - Missing candle data")
-                continue
+    try:
+        h4 = await get_candles(symbol, "4h")
+        h1 = await get_candles(symbol, "1h")
+        m30 = await get_candles(symbol, "30m")
+        m15 = await get_candles(symbol, "15m")
+        m5 = await get_candles(symbol, "5m")
 
-            snr = get_snr(h4)
+        if not all([h4, h1, m30, m15, m5]):
+            return (
+                "ROBIFFGPT XAUUSD SCAN\n\n"
+                "WAIT - Missing candle data"
+            )
 
-            if not snr:
-                results.append(f"\n{symbol}: WAIT - Need 14 H4 candles")
-                continue
+        snr = get_snr(h4)
 
-            close_h1 = float(h1[0]["close"])
+        snr_ok = bool(snr)
+        direction = None
+        break_ok = False
 
-            if close_h1 > snr["resistance"]:
-                direction = "BUY"
-            elif close_h1 < snr["support"]:
-                direction = "SELL"
-            else:
-                direction = None
+        if snr_ok:
+    open_h1 = float(h1[0]["open"])
+    close_h1 = float(h1[0]["close"])
 
-            if not direction:
-                results.append(
-                    f"\n{symbol}: WAIT - No H1 SNR break"
-                )
-                continue
+    if (
+        open_h1 <= snr["resistance"]
+        and close_h1 > snr["resistance"]
+    ):
+        direction = "BUY"
+        break_ok = True
 
-            fvg_h1 = detect_fvg(h1)
-            fvg_m30 = detect_fvg(m30)
+    elif (
+        open_h1 >= snr["support"]
+        and close_h1 < snr["support"]
+    ):
+        direction = "SELL"
+        break_ok = True
 
+        fvg_h1 = detect_fvg(h1)
+        fvg_m30 = detect_fvg(m30)
+
+        fvg_ok = False
+        if direction:
             fvg_ok = any(
                 fvg and (
                     (direction == "BUY" and fvg["type"] == "bullish")
@@ -295,46 +315,54 @@ async def run_scan():
                 for fvg in [fvg_h1, fvg_m30]
             )
 
-            mss_m15 = detect_mss(m15)
-            mss_m5 = detect_mss(m5)
+        mss_m15 = detect_mss(m15)
+        mss_m5 = detect_mss(m5)
 
-            mss_ok = direction in [mss_m15, mss_m5]
+        mss_ok = bool(
+            direction and direction in [mss_m15, mss_m5]
+        )
 
-            sweep = detect_sweep(m5)
-            sweep_ok = sweep == direction
+        active_macro = get_active_macro()
+macro_ok = bool(active_macro)
 
-            macro_ok = in_macro_time()
+        sweep = detect_sweep(m5)
+        sweep_ok = bool(direction and sweep == direction)
 
-            ifvg = detect_ifvg(m5)
-            ifvg_ok = ifvg == direction
+        ifvg = detect_ifvg(m5)
+        ifvg_ok = bool(direction and ifvg == direction)
 
-            checks = [
-                ("H1 SNR Break", True),
-                ("H1/M30 FVG", fvg_ok),
-                ("M15/M5 MSS", mss_ok),
-                ("5M Sweep", sweep_ok),
-                ("NY Macro Time", macro_ok),
-                ("5M IFVG", ifvg_ok),
-            ]
+        checks = [
+            ("H4 SNR (14-candle lookback)", snr_ok),
+            ("H1 SNR body break", break_ok),
+            ("H1/M30 FVG", fvg_ok),
+            ("M15/M5 MSS", mss_ok),
+            (f"ICT Macro: {active_macro or 'No active macro'}", macro_ok),
+            ("M5 Liquidity Sweep", sweep_ok),
+            ("M5 IFVG", ifvg_ok),
+        ]
 
-            results.append(f"\n{symbol} - {direction}")
+        results.append(
+            f"\nDirection: {direction or 'NOT CONFIRMED'}"
+        )
 
-            for name, passed in checks:
-                
-                status = "PASS" if passed else "WAIT"
-                results.append(f"{name}: {status}")
+        results.append("\nCONFLUENCE CHECKLIST")
 
-            if all(passed for name, passed in checks):
-                results.append(f"SIGNAL: {direction}")
-            else:
-                results.append("SIGNAL: WAIT")
+        for name, passed in checks:
+            status = "CONFIRMED" if passed else "NOT CONFIRMED"
+            results.append(f"{name}: {status}")
 
-        except Exception as error:
-            results.append(
-                f"\n{symbol}: {type(error).__name__}: {error}"
-            )
+        if all(passed for name, passed in checks):
+            results.append(f"\nSIGNAL: {direction}")
+        else:
+            results.append("\nSIGNAL: WAIT")
+
+    except Exception as error:
+        results.append(
+            f"\nXAUUSD ERROR: {type(error).__name__}: {error}"
+        )
 
     return "\n".join(results)
+
 
 async def automatic_scanner():
     while True:
