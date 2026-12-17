@@ -155,21 +155,30 @@ def detect_fvg(candles):
 
     bars = list(reversed(candles))
 
-    first = bars[-3]
-    third = bars[-1]
+    start = max(2, len(bars) - 20)
 
-    first_high = float(first["high"])
-    first_low = float(first["low"])
-    third_high = float(third["high"])
-    third_low = float(third["low"])
+    for i in range(len(bars) - 1, start - 1, -1):
+        first = bars[i-2]
+        third = bars[i]
 
-    if third_low > first_high:
-        return {"type": "bullish", "low": first_high,
-                "high": third_low}
+        first_high = float(first["high"])
+        first_low = float(first["low"])
+        third_high = float(third["high"])
+        third_low = float(third["low"])
 
-    if third_high < first_low:
-        return {"type": "bearish", "low": third_high,
-                "high": first_low}
+        if third_low > first_high:
+            return {
+                "type": "bullish",
+                "low": first_high,
+                "high": third_low
+            }
+
+        if third_high < first_low:
+            return {
+                "type": "bearish",
+                "low": third_high,
+                "high": first_low
+            }
 
     return None
 
