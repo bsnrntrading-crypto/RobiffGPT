@@ -361,6 +361,23 @@ async def automatic_scanner():
 async def start_automatic_scanner():
     asyncio.create_task(automatic_scanner())
 
+
+HISTORY_FILE = "signal_history.json"
+
+
+def load_history():
+    try:
+        with open(HISTORY_FILE, "r") as file:
+            return json.load(file)
+    except (FileNotFoundError, json.JSONDecodeError):
+        return []
+
+
+def save_history(history):
+    with open(HISTORY_FILE, "w") as file:
+        json.dump(history, file, indent=2)
+
+
 @app.post("/telegram/webhook")
 async def telegram(request: Request):
     data = await request.json()
