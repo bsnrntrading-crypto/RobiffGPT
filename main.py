@@ -230,37 +230,90 @@ def detect_ifvg(candles):
 
 
 async def run_scan():
-    results = []
+    results = ["ROBIFFGPT STRATEGY SCAN"]
 
     for symbol in ["EURUSD", "XAUUSD"]:
-        results.append(f"\n{symbol}")
+        try:
+            h4 = await get_candles(symbol, "4h")
+            h1 = await get_candles(symbol, "1h")
+            m30 = await get_candles(symbol, "30m")
+            m15 = await get_candles(symbol, "15m")
+            m5 = await get_candles(symbol, "5m")
 
-        for timeframe in ["5m", "15m", "30m", "1h", "4h"]:
-            try:
-                candles = await get_candles(symbol, timeframe)
+            if not all([h4, h1, m30, m15, m5]):
+                results.append(f"\n{symbol}: WAIT - Missing candle data")
+                continue
 
-                if candles:
-                    candle = candles[0]
-                    results.append(
-                        f"{timeframe}: "
-                        f"O {candle['open']} "
-                        f"H {candle['high']} "
-                        f"L {candle['low']} "
-                        f"C {candle['close']} "
-                        f"(History: {len(candles)} candles)"
-                    )
-                else:
-                    results.append(f"{timeframe}: No closed candles")
+            snr = get_snr(h4)
 
-            except Exception as error:
-                results.append(f"{timeframe}: Data unavailable")
+            if not snr:
+                results.append(f"\n{symbol}: WAIT - Need 14 H4 candles")
+                continue
 
-    return (
-        "ROBIFFGPT MARKET SCAN\n"
-        + "\n".join(results)
-        + "\n\nDecision: WAIT\n"
-        "Candle history loaded. Strategy detection is next."
-    )
+            close_h1 = float(h1[0]["close"])
+
+            if close_h1 > snr["resistance"]:
+                direction = "BUY"
+            elif close_h1 < snr["support"]:
+                direction = "SELL"
+            else:
+                direction = None
+
+            if not direction:
+                results.append(
+                    f"\n{symbol}: WAIT - No H1 SNR break"
+                )
+                continue
+
+            fvg_h1 = detect_fvg(h1)
+            fvg_m30 = detect_fvg(m30)
+
+            fvg_ok = any(
+                fvg and (
+                    (direction == "BUY" and fvg["type"] == "bullish")
+                    or
+                    (direction == "SELL" and fvg["type"] == "bearish")
+                )
+                for fvg in [fvg_h1, fvg_m30]
+            )
+
+            mss_m15 = detect_mss(m15)
+            mss_m5 = detect_mss(m5)
+
+            mss_ok = direction in [mss_m15, mss_m5]
+
+            sweep = detect_sweep(m5)
+            sweep_ok = sweep == direction
+
+            macro_ok = in_macro_time()
+
+            ifvg = detect_ifvg(m5)
+            ifvg_ok = ifvg == direction
+
+            checks = [
+                ("H1 SNR Break", True),
+                ("H1/M30 FVG", fvg_ok),
+                ("M15/M5 MSS", mss_ok),
+                ("5M Sweep", sweep_ok),
+                ("NY Macro Time", macro_ok),
+                ("5M IFVG", ifvg_ok),
+            ]
+
+            results.append(f"\n{symbol} - {direction}")
+
+            for name, passed in checks:
+                status = "PASS" if passed else "WAIT"
+                results.append(f"{name}: {status}")
+
+            if all(passed for name, passed in checks):
+                results.append(f"SIGNAL: {direction}")
+            else:
+                results.append("SIGNAL: WAIT")
+
+        except Exception as error:
+            results.append(f"\n{symbol}: Scan error")
+
+    return "\n".join(results)
 
 
 @app.post("/telegram/webhook")
