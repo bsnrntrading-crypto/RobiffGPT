@@ -325,10 +325,10 @@ async def run_scan():
             else:
                 results.append("SIGNAL: WAIT")
 
-        except Exception as error:
-    results.append(
-        f"\n{symbol}: {type(error).__name__}: {error}"
-    )
+                except Exception as error:
+            results.append(
+                f"\n{symbol}: {type(error).__name__}: {error}"
+            )
 
     return "\n".join(results)
 
