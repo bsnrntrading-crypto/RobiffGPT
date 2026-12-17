@@ -342,21 +342,28 @@ async def telegram(request: Request):
 
     command = (msg.get("text") or "").strip()
 
+    
     if TOKEN and chat_id:
         if command.startswith("/start"):
             reply = "Welcome to RobiffGPT! Telegram connected."
-            elif command.startswith("/id"):
-    reply = f"Your Telegram chat ID: {chat_id}"
+
+        elif command.startswith("/id"):
+            reply = f"Your Telegram chat ID: {chat_id}"
+
         elif command.startswith("/status"):
             reply = "RobiffGPT is online. Manual scanning is enabled."
+
         elif command.startswith("/scan"):
             reply = "Scanning EURUSD and XAUUSD. Please wait..."
             await send_message(chat_id, reply)
             reply = await run_scan()
+
         elif command.startswith("/help"):
-            reply = "Commands:\n/start\n/status\n/scan\n/help"
+            reply = "Commands:\n/start\n/id\n/status\n/scan\n/help"
+
         else:
             reply = "Unknown command. Send /help."
+
 
         await send_message(chat_id, reply)
 
