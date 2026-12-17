@@ -345,6 +345,11 @@ async def automatic_scanner():
 
         await asyncio.sleep(300)
 
+
+@app.on_event("startup")
+async def start_automatic_scanner():
+    asyncio.create_task(automatic_scanner())
+
 @app.post("/telegram/webhook")
 async def telegram(request: Request):
     data = await request.json()
