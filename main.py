@@ -406,12 +406,12 @@ async def run_scan(chat_id=None):
             resistance = snr["resistance"]
             support = snr["support"]
 
-            if resistance is not None and open_h1 > resistance and close_h1 > resistance:
+            if resistance is not None and close_h1 > resistance:
                 direction = "BUY"
                 break_ok = True
                 break_reason = "BUY - H1 body above H4 resistance"
 
-            elif support is not None and open_h1 < support and close_h1 < support:
+            elif support is not None and close_h1 < support:
                 direction = "SELL"
                 break_ok = True
                 break_reason = "SELL - H1 body below H4 support"
