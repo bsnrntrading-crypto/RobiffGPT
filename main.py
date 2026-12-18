@@ -279,22 +279,23 @@ async def run_scan():
 
         snr = get_snr(h4)
 
+        
         snr_ok = bool(snr)
         direction = None
         break_ok = False
 
-        
-if snr_ok:
-    open_h1 = float(h1[0]["open"])
-    close_h1 = float(h1[0]["close"])
+        if snr_ok:
+            open_h1 = float(h1[0]["open"])
+            close_h1 = float(h1[0]["close"])
 
-    if close_h1 > snr["resistance"]:
-        direction = "BUY"
-        break_ok = True
+            if close_h1 > snr["resistance"]:
+                direction = "BUY"
+                break_ok = True
 
-    elif close_h1 < snr["support"]:
-        direction = "SELL"
-        break_ok = True
+            elif close_h1 < snr["support"]:
+                direction = "SELL"
+                break_ok = True
+
 
 
         fvg_h1 = detect_fvg(h1)
