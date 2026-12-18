@@ -7,6 +7,8 @@ from datetime import datetime
 from fastapi import FastAPI, Request
 from fastapi.responses import HTMLResponse
 
+previous_checks = {}
+
 app = FastAPI(title="RobiffGPT")
 previous_signals = set()
 TOKEN = os.getenv("TELEGRAM_BOT_TOKEN", "")
@@ -419,7 +421,19 @@ async def run_scan():
         for name, passed in checks:
             status = "CONFIRMED" if passed else "NOT CONFIRMED"
             results.append(f"{name}: {status}")
+        global previous_checks
 
+        for name, passed in checks:
+            if passed and not previous_checks.get(name, False):
+                alert = (
+                    f"🔔 ROBIFFGPT NEW CONFIRMATION\n\n"
+                    f"Pair: {symbol}\n"
+                    f"Confluence: {name}\n"
+                    f"Direction: {direction or 'NOT CONFIRMED'}"
+                )
+                print(alert)
+
+            previous_checks[name] = passed
         
         confirmed_count = sum(
             1 for name, passed in checks if passed
