@@ -166,16 +166,19 @@ def get_active_macro():
     return None
     
 
+
 def detect_fvg(candles):
-    if len(candles) < 3:
+    if len(candles) < 4:
         return None
 
+    # Convert newest-first candles to chronological order
     bars = list(reversed(candles))
 
+    # Search recent completed candles, newest first
     start = max(2, len(bars) - 20)
 
-    for i in range(len(bars) - 1, start - 1, -1):
-        first = bars[i-2]
+    for i in range(len(bars) - 2, start - 1, -1):
+        first = bars[i - 2]
         third = bars[i]
 
         first_high = float(first["high"])
@@ -183,6 +186,7 @@ def detect_fvg(candles):
         third_high = float(third["high"])
         third_low = float(third["low"])
 
+        # Bullish FVG
         if third_low > first_high:
             return {
                 "type": "bullish",
@@ -190,6 +194,7 @@ def detect_fvg(candles):
                 "high": third_low
             }
 
+        # Bearish FVG
         if third_high < first_low:
             return {
                 "type": "bearish",
@@ -198,6 +203,7 @@ def detect_fvg(candles):
             }
 
     return None
+
 
 
 def detect_sweep(candles):
