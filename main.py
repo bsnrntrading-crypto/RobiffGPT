@@ -657,7 +657,10 @@ async def telegram(request: Request):
 
             if history:
                 reply = "ROBIFFGPT SIGNAL HISTORY\n\n"
-                reply += "\n\n".join(history[-10:])
+                reply += "\n\n".join(
+    f"{item.get('time', 'Unknown time')}\n{item.get('report', '')}"
+    for item in history[-10:]
+)
             else:
                 reply = "No previous signals recorded yet."
 
