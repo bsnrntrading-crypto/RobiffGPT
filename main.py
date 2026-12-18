@@ -420,10 +420,22 @@ async def run_scan():
             status = "CONFIRMED" if passed else "NOT CONFIRMED"
             results.append(f"{name}: {status}")
 
+        
+        confirmed_count = sum(
+            1 for name, passed in checks if passed
+        )
+
+        results.append(
+            f"\nCONFLUENCES CONFIRMED: {confirmed_count}/{len(checks)}"
+        )
+
         if all(passed for name, passed in checks):
             results.append(f"\nSIGNAL: {direction}")
+        elif confirmed_count > 0:
+            results.append("\nSIGNAL: SETUP DEVELOPING - WAIT")
         else:
-            results.append("\nSIGNAL: WAIT")
+            results.append("\nSIGNAL: WAIT - NO CONFIRMATIONS")
+
 
     except Exception as error:
         results.append(
