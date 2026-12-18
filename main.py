@@ -562,7 +562,7 @@ async def telegram(request: Request):
         elif command.startswith("/scan"):
             reply = "Scanning EURUSD and XAUUSD. Please wait..."
             await send_message(chat_id, reply)
-            reply = await run_scan()
+            reply = await run_scan(chat_id)
 
         elif command.startswith("/help"):
             reply = "Commands:\n/start\n/id\n/status\n/scan\n/help"
