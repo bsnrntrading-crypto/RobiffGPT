@@ -362,7 +362,27 @@ def get_sweep_levels(candles, direction):
 
     return None
 
+def calculate_trade_levels(entry, stop_loss, direction):
+    risk = abs(entry - stop_loss)
 
+    if risk <= 0:
+        return None
+
+    if direction == "BUY":
+        tp1 = entry + risk
+        tp2 = entry + (2 * risk)
+    else:
+        tp1 = entry - risk
+        tp2 = entry - (2 * risk)
+
+    return {
+        "entry": round(entry, 5),
+        "stop_loss": round(stop_loss, 5),
+        "tp1": round(tp1, 5),
+        "tp2": round(tp2, 5),
+        "breakeven": round(entry, 5),
+        "risk": round(risk, 5)
+    }
 
 def detect_ifvg(candles):
     if len(candles) < 6:
