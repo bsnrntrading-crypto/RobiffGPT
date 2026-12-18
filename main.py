@@ -223,27 +223,49 @@ def detect_fvg(candles):
 
 
 
+
 def detect_sweep(candles):
-    if len(candles) < 6:
+    if len(candles) < 7:
         return None
 
-    swings = get_swings(candles)
-    candle = candles[0]
+    # Exclude currently forming candle
+    completed = candles[1:]
+
+    swings = get_swings(completed)
+
+    if not swings:
+        return None
+
+    candle = completed[0]
 
     low = float(candle["low"])
     high = float(candle["high"])
     close = float(candle["close"])
 
-    swing_lows = [p for k, p in swings if k == "low"]
-    swing_highs = [p for k, p in swings if k == "high"]
+    swing_lows = [
+        p for k, p in swings if k == "low"
+    ]
 
-    if swing_lows and low < swing_lows[-1] and close > swing_lows[-1]:
-        return "BUY"
+    swing_highs = [
+        p for k, p in swings if k == "high"
+    ]
 
-    if swing_highs and high > swing_highs[-1] and close < swing_highs[-1]:
-        return "SELL"
+    # BUY: sweep below swing low and close back above
+    if swing_lows:
+        recent_low = swing_lows[-1]
+
+        if low < recent_low and close > recent_low:
+            return "BUY"
+
+    # SELL: sweep above swing high and close back below
+    if swing_highs:
+        recent_high = swing_highs[-1]
+
+        if high > recent_high and close < recent_high:
+            return "SELL"
 
     return None
+
 
 
 
