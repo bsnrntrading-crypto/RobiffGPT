@@ -424,15 +424,15 @@ async def run_scan(chat_id=None):
         global previous_checks
 
         for name, passed in checks:
-            if passed and not previous_checks.get(name, False):
-                alert = (
-                    f"🔔 ROBIFFGPT NEW CONFIRMATION\n\n"
-                    f"Pair: {symbol}\n"
-                    f"Confluence: {name}\n"
-                    f"Direction: {direction or 'NOT CONFIRMED'}"
-                )
-                if chat_id:
-    await send_message(chat_id, alert)
+          if passed and not previous_checks.get(name, False):
+              alert = (
+                  f"🔔 ROBIFFGPT NEW CONFIRMATION\n\n"
+                  f"Pair: {symbol}\n"
+                  f"Confluence: {name}\n"
+                  f"Direction: {direction or 'NOT CONFIRMED'}"
+               )
+               if chat_id:
+                   await send_message(chat_id, alert)  
 
             previous_checks[name] = passed
         
