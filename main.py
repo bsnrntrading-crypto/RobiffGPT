@@ -669,7 +669,22 @@ async def telegram(request: Request):
             reply = "Scanning EURUSD and XAUUSD. Please wait..."
             await send_message(chat_id, reply)
             reply = await run_scan(chat_id)
+            
+        elif command.startswith("/history"):
+            if os.path.exists(HISTORY_FILE):
+                with open(HISTORY_FILE, "r") as file:
+                    history = json.load(file)
 
+                if history:
+                    reply = "ROBIFFGPT RECENT SCAN HISTORY\n\n"
+
+                    for item in history[-5:]:
+                        reply += item["time"] + "\n"
+                        reply += item["report"] + "\n\n"
+                else:
+                    reply = "No scan history yet."
+            else:
+                reply = "No scan history yet."
         elif command.startswith("/help"):
             reply = "Commands:\n/start\n/id\n/status\n/scan\n/help"
 
