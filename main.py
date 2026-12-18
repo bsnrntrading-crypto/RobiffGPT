@@ -269,11 +269,14 @@ def detect_sweep(candles):
 
 
 
+
 def detect_ifvg(candles):
-    if len(candles) < 5:
+    if len(candles) < 6:
         return None
 
-    bars = list(reversed(candles))
+    # Exclude currently forming candle
+    completed = candles[1:]
+    bars = list(reversed(completed))
 
     previous = bars[-2]
     latest = bars[-1]
@@ -283,8 +286,9 @@ def detect_ifvg(candles):
 
     start = max(2, len(bars) - 22)
 
-    for i in range(len(bars) - 3, start - 1, -1):
-        first = bars[i-2]
+    # Search recent completed FVGs
+    for i in range(len(bars) - 2, start - 1, -1):
+        first = bars[i - 2]
         third = bars[i]
 
         first_high = float(first["high"])
@@ -303,6 +307,7 @@ def detect_ifvg(candles):
                 return "SELL"
 
     return None
+
 
 
 
