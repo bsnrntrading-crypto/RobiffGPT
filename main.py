@@ -286,7 +286,7 @@ async def run_scan():
         snr_ok = bool(snr)
         direction = None
         break_ok = False
-                debug_info = (
+        debug_info = (
             f"\nH4 Resistance: {snr['resistance']}"
             f"\nH4 Support: {snr['support']}"
             f"\nH1 Open: {float(h1[0]['open'])}"
