@@ -138,8 +138,8 @@ def get_snr(candles, current_price=None):
         if price < current_price
     ]
 
-    if not resistance_above or not support_below:
-        return None
+    if not resistance_above and not support_below:
+    return None
 
     return {
         "resistance": min(resistance_above),
