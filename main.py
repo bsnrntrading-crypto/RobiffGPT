@@ -17,6 +17,24 @@ TOKEN = os.getenv("TELEGRAM_BOT_TOKEN", "")
 BASE_URL = os.getenv("APP_BASE_URL", "").rstrip("/")
 API = "https://biquote.io/api"
 
+def save_signal_history(report):
+    history = []
+
+    if os.path.exists(HISTORY_FILE):
+        try:
+            with open(HISTORY_FILE, "r") as file:
+                history = json.load(file)
+        except Exception:
+            history = []
+
+    history.append({
+        "time": datetime.now().strftime("%Y-%m-%d %H:%M:%S"),
+        "report": report
+    })
+
+    with open(HISTORY_FILE, "w") as file:
+        json.dump(history[-200:], file, indent=4)
+
 async def send_message(chat_id, message):
     async with httpx.AsyncClient(timeout=20) as client:
         await client.post(
