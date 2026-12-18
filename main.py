@@ -652,8 +652,8 @@ async def telegram(request: Request):
             reply = f"Your Telegram chat ID: {chat_id}"
 
 
-        
-                elif command.startswith("/history"):
+    
+        elif command.startswith("/history"):
             history = load_history()
 
             if history:
