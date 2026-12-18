@@ -510,12 +510,13 @@ async def run_scan(chat_id=None):
 
         ifvg = detect_ifvg(m5)
         ifvg_ok = bool(direction and ifvg == direction)
-        sweep_levels = (
-            get_sweep_levels(m5, direction)
-            if direction and sweep_ok
-            else None
-        )
+        
+        sweep_levels = None
+        
+        if direction and sweep_ok
+            sweep_levels = get_sweep_levels(m5, direction)
 
+        
         trade_levels = None
 
         if sweep_levels:
