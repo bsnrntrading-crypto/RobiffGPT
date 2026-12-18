@@ -653,12 +653,44 @@ async def telegram(request: Request):
 
 
         
-        elif command.startswith("/history"):
+                elif command.startswith("/history"):
             history = load_history()
 
             if history:
-                reply = "ROBIFFGPT SIGNAL HISTORY\n\n"
-                reply += "\n\n".join(str(item) for item in history[-10:])
+                reply = "📜 ROBIFFGPT SIGNAL HISTORY\n\n"
+
+                for i, item in enumerate(history[-10:], 1):
+                    if isinstance(item, dict):
+                        report = item.get("report", "")
+                        scan_time = item.get("time", "Unknown time")
+
+                        lines = report.splitlines()
+
+                        direction = next(
+                            (line for line in lines if line.startswith("Direction:")),
+                            "Direction: Unknown"
+                        )
+
+                        confluence = next(
+                            (line for line in lines if line.startswith("CONFLUENCES CONFIRMED:")),
+                            "CONFLUENCES CONFIRMED: Unknown"
+                        )
+
+                        signal = next(
+                            (line for line in lines if line.startswith("SIGNAL:")),
+                            "SIGNAL: Unknown"
+                        )
+
+                        reply += (
+                            f"{i}. XAUUSD\n"
+                            f"Time: {scan_time}\n"
+                            f"{direction}\n"
+                            f"{confluence}\n"
+                            f"{signal}\n\n"
+                        )
+                    else:
+                        reply += f"{i}. {str(item)}\n\n"
+
             else:
                 reply = "No previous signals recorded yet."
 
