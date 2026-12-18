@@ -338,7 +338,29 @@ def detect_sweep(candles):
 
     return None
 
+def get_sweep_levels(candles, direction):
+    if len(candles) < 7:
+        return None
 
+    completed = candles[1:]
+    candle = completed[0]
+
+    if detect_sweep(candles) != direction:
+        return None
+
+    if direction == "BUY":
+        return {
+            "entry_reference": float(candle["close"]),
+            "sweep_extreme": float(candle["low"])
+        }
+
+    if direction == "SELL":
+        return {
+            "entry_reference": float(candle["close"]),
+            "sweep_extreme": float(candle["high"])
+        }
+
+    return None
 
 
 
