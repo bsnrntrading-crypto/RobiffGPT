@@ -142,8 +142,8 @@ def get_snr(candles, current_price=None):
     return None
 
     return {
-        "resistance": min(resistance_above),
-        "support": max(support_below),
+        "resistance": min(resistance_above) if resistance_above else None,
+        "support": max(support_below) if support_below else None,
         "resistance_zones": resistance_zones,
         "support_zones": support_zones
     }
