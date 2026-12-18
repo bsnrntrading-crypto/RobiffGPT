@@ -388,7 +388,8 @@ async def run_scan(chat_id=None):
         snr_ok = bool(snr)
         direction = None
         break_ok = False
-        
+        break_reason = "WAIT - H1 candle inside H4 SNR"
+
         debug_info = (
             f"\nH4 Resistance: {snr['resistance']}"
             f"\nH4 Support: {snr['support']}"
@@ -398,26 +399,22 @@ async def run_scan(chat_id=None):
             f"\nH1 Close: {float(h1[0]['close'])}"
         ) if snr else "\nSNR unavailable"
 
+        if snr_ok:
+            open_h1 = float(h1[0]["open"])
+            close_h1 = float(h1[0]["close"])
 
-        
-            break_reason = "WAIT - H1 candle inside H4 SNR"
+            resistance = snr["resistance"]
+            support = snr["support"]
 
-            if snr_ok:
-                open_h1 = float(h1[0]["open"])
-                close_h1 = float(h1[0]["close"])
+            if resistance is not None and open_h1 > resistance and close_h1 > resistance:
+                direction = "BUY"
+                break_ok = True
+                break_reason = "BUY - H1 body above H4 resistance"
 
-                resistance = snr["resistance"]
-                support = snr["support"]
-
-                if resistance is not None and open_h1 > resistance and close_h1 > resistance:
-                    direction = "BUY"
-                    break_ok = True
-                    break_reason = "BUY - H1 body above H4 resistance"
-
-                elif support is not None and open_h1 < support and close_h1 < support:
-                    direction = "SELL"
-                    break_ok = True
-                    break_reason = "SELL - H1 body below H4 support"
+            elif support is not None and open_h1 < support and close_h1 < support:
+                direction = "SELL"
+                break_ok = True
+                break_reason = "SELL - H1 body below H4 support"
 
 
 
