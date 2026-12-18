@@ -297,17 +297,23 @@ async def run_scan():
         ) if snr else "\nSNR unavailable"
 
 
+        
+        break_reason = "WAIT - H1 candle inside H4 SNR"
+
         if snr_ok:
             open_h1 = float(h1[0]["open"])
             close_h1 = float(h1[0]["close"])
 
-            if close_h1 > snr["resistance"]:
+            if open_h1 > snr["resistance"] and close_h1 > snr["resistance"]:
                 direction = "BUY"
                 break_ok = True
+                break_reason = "BUY - H1 body above H4 resistance"
 
-            elif close_h1 < snr["support"]:
+            elif open_h1 < snr["support"] and close_h1 < snr["support"]:
                 direction = "SELL"
                 break_ok = True
+                break_reason = "SELL - H1 body below H4 support"
+
 
 
 
