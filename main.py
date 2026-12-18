@@ -581,7 +581,7 @@ async def run_scan(chat_id=None):
             f"\nCONFLUENCES CONFIRMED: {confirmed_count}/{len(checks)}"
         )
 
-                entry_ready = (
+        entry_ready = (
             snr_ok
             and break_ok
             and fvg_ok
