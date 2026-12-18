@@ -350,7 +350,10 @@ async def run_scan():
         results.append(
             f"\nDirection: {direction or 'NOT CONFIRMED'}"
         )
-
+      
+        results.append("\n--- DEBUG INFO ---")
+        results.append(debug_info)
+        
         results.append("\nCONFLUENCE CHECKLIST")
 
         for name, passed in checks:
