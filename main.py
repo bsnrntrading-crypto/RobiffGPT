@@ -382,7 +382,7 @@ async def run_scan(chat_id=None):
                 "WAIT - Missing candle data"
             )
 
-        snr = get_snr(h4)
+        snr = get_snr(h4, float(h1[0]["open"]))
 
         
         snr_ok = bool(snr)
