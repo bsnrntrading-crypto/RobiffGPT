@@ -9,6 +9,7 @@ from fastapi import FastAPI, Request
 from fastapi.responses import HTMLResponse
 
 previous_checks = {}
+HISTORY_FILE = "signal_history.json"
 
 app = FastAPI(title="RobiffGPT")
 previous_signals = set()
