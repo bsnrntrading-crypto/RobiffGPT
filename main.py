@@ -124,25 +124,42 @@ def get_swings(candles):
     return swings
 
 
-def detect_mss(candles):
-    swings = get_swings(candles)
 
-    if not swings or not candles:
+def detect_mss(candles):
+    if len(candles) < 6:
         return None
 
-    latest = candles[0]
+    # Exclude currently forming candle
+    completed = candles[1:]
+
+    swings = get_swings(completed)
+
+    if not swings:
+        return None
+
+    latest = completed[0]
     close = float(latest["close"])
 
-    highs = [price for kind, price in swings if kind == "high"]
-    lows = [price for kind, price in swings if kind == "low"]
+    highs = [
+        price for kind, price in swings
+        if kind == "high"
+    ]
 
+    lows = [
+        price for kind, price in swings
+        if kind == "low"
+    ]
+
+    # Bullish MSS
     if highs and close > highs[-1]:
         return "BUY"
 
+    # Bearish MSS
     if lows and close < lows[-1]:
         return "SELL"
 
     return None
+
 
 MACRO_WINDOWS = [
     ("London Macro 1", "02:33", "03:00"),
