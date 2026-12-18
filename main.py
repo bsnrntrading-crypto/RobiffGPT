@@ -513,7 +513,7 @@ async def run_scan(chat_id=None):
         
         sweep_levels = None
         
-        if direction and sweep_ok
+        if direction and sweep_ok:
             sweep_levels = get_sweep_levels(m5, direction)
 
         
