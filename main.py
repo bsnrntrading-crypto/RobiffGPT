@@ -510,23 +510,23 @@ async def run_scan(chat_id=None):
 
         ifvg = detect_ifvg(m5)
         ifvg_ok = bool(direction and ifvg == direction)
-sweep_levels = (
-    get_sweep_levels(m5, direction)
-    if direction and sweep_ok
-    else None
-)
+        sweep_levels = (
+            get_sweep_levels(m5, direction)
+            if direction and sweep_ok
+            else None
+        )
 
-trade_levels = None
+        trade_levels = None
 
-if sweep_levels:
-    entry = sweep_levels["entry_reference"]
-    sweep_extreme = sweep_levels["sweep_extreme"]
+        if sweep_levels:
+            entry = sweep_levels["entry_reference"]
+            sweep_extreme = sweep_levels["sweep_extreme"]
 
-    trade_levels = calculate_trade_levels(
-        entry,
-        sweep_extreme,
-        direction
-    )
+            trade_levels = calculate_trade_levels(
+                entry,
+                sweep_extreme,
+                direction
+            )
         checks = [
             ("H4 SNR (50-candle swing zones)", snr_ok),
             ("H1 SNR body break", break_ok),
