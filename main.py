@@ -558,7 +558,11 @@ async def run_scan(chat_id=None):
             f"\nXAUUSD ERROR: {type(error).__name__}: {error}"
         )
 
-    return "\n".join(results)
+    report = "\n".join(results)
+
+    save_signal_history(report)
+
+    return report
 
 
 
