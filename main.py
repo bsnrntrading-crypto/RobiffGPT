@@ -510,7 +510,23 @@ async def run_scan(chat_id=None):
 
         ifvg = detect_ifvg(m5)
         ifvg_ok = bool(direction and ifvg == direction)
+sweep_levels = (
+    get_sweep_levels(m5, direction)
+    if direction and sweep_ok
+    else None
+)
 
+trade_levels = None
+
+if sweep_levels:
+    entry = sweep_levels["entry_reference"]
+    sweep_extreme = sweep_levels["sweep_extreme"]
+
+    trade_levels = calculate_trade_levels(
+        entry,
+        sweep_extreme,
+        direction
+    )
         checks = [
             ("H4 SNR (50-candle swing zones)", snr_ok),
             ("H1 SNR body break", break_ok),
@@ -564,32 +580,47 @@ async def run_scan(chat_id=None):
             f"\nCONFLUENCES CONFIRMED: {confirmed_count}/{len(checks)}"
         )
 
-        entry_ready = (
+                entry_ready = (
             snr_ok
             and break_ok
             and fvg_ok
             and mss_ok
             and sweep_ok
-            and ifvg_ok
+            and trade_levels is not None
         )
 
         if entry_ready and direction:
-            if not previous_checks.get("FINAL_ENTRY", False):
-                alert = (
-                    f"🚨 ROBIFFGPT FINAL ENTRY SIGNAL\n\n"
-                    f"Pair: {symbol}\n"
-                    f"Direction: {direction}\n"
-                    f"Conditions: 6/6 CONFIRMED"
-                )
-                if chat_id:
-                    await send_message(chat_id, alert)
-
             results.append(
                 f"\nSIGNAL: {direction} - ENTRY READY"
             )
+
+            results.append(
+                f"\nENTRY: {trade_levels['entry']}"
+                f"\nSTOP LOSS: {trade_levels['stop_loss']}"
+                f"\nTP1 (1R): {trade_levels['tp1']}"
+                f"\nTP2 (2R): {trade_levels['tp2']}"
+                f"\nBREAKEVEN AT: {trade_levels['breakeven']}"
+                f"\nM5 IFVG: {'CONFIRMED' if ifvg_ok else 'NOT CONFIRMED'}"
+            )
+
+            if not previous_checks.get("FINAL_ENTRY", False):
+                alert = (
+                    f"🚨 ROBIFFGPT V2 ENTRY SIGNAL\n\n"
+                    f"Pair: {symbol}\n"
+                    f"Direction: {direction}\n"
+                    f"Entry: {trade_levels['entry']}\n"
+                    f"Stop Loss: {trade_levels['stop_loss']}\n"
+                    f"TP1: {trade_levels['tp1']}\n"
+                    f"TP2: {trade_levels['tp2']}\n"
+                    f"Breakeven: {trade_levels['breakeven']}\n"
+                )
+
+                if chat_id:
+                    await send_message(chat_id, alert)
+
         else:
             results.append(
-                "\nSIGNAL: WAIT - ENTRY CONDITIONS NOT COMPLETE"
+                "\nSIGNAL: WAIT - CORE CONDITIONS NOT COMPLETE"
             )
 
         previous_checks["FINAL_ENTRY"] = bool(entry_ready and direction)
