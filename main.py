@@ -689,7 +689,7 @@ async def telegram(request: Request):
                             f"{signal}\n\n"
                         )
                     else:
-                        reply += f"{i}. {str(item)}\n\n"
+                        continue
 
             else:
                 reply = "No previous signals recorded yet."
