@@ -442,16 +442,40 @@ async def run_scan(chat_id=None):
             1 for name, passed in checks if passed
         )
 
+        
         results.append(
             f"\nCONFLUENCES CONFIRMED: {confirmed_count}/{len(checks)}"
         )
 
-        if all(passed for name, passed in checks):
-            results.append(f"\nSIGNAL: {direction}")
-        elif confirmed_count > 0:
-            results.append("\nSIGNAL: SETUP DEVELOPING - WAIT")
+        entry_ready = (
+            snr_ok
+            and break_ok
+            and fvg_ok
+            and mss_ok
+            and sweep_ok
+            and ifvg_ok
+        )
+
+        if entry_ready and direction:
+            if not previous_checks.get("FINAL_ENTRY", False):
+                alert = (
+                    f"🚨 ROBIFFGPT FINAL ENTRY SIGNAL\n\n"
+                    f"Pair: {symbol}\n"
+                    f"Direction: {direction}\n"
+                    f"Conditions: 6/6 CONFIRMED"
+                )
+                if chat_id:
+                    await send_message(chat_id, alert)
+
+            results.append(
+                f"\nSIGNAL: {direction} - ENTRY READY"
+            )
         else:
-            results.append("\nSIGNAL: WAIT - NO CONFIRMATIONS")
+            results.append(
+                "\nSIGNAL: WAIT - ENTRY CONDITIONS NOT COMPLETE"
+            )
+
+        previous_checks["FINAL_ENTRY"] = bool(entry_ready and direction)
 
 
     except Exception as error:
@@ -460,6 +484,7 @@ async def run_scan(chat_id=None):
         )
 
     return "\n".join(results)
+
 
 
 async def automatic_scanner():
