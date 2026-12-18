@@ -450,7 +450,7 @@ async def run_scan(chat_id=None):
         ifvg_ok = bool(direction and ifvg == direction)
 
         checks = [
-            ("H4 SNR (14-candle lookback)", snr_ok),
+            ("H4 SNR (50-candle swing zones)", snr_ok),
             ("H1 SNR body break", break_ok),
             ("H1/M30 FVG", fvg_ok),
             ("M15/M5 MSS", mss_ok),
