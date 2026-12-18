@@ -314,7 +314,7 @@ def detect_ifvg(candles):
 
 
 
-async def run_scan():
+async def run_scan(chat_id=None):
     results = ["ROBIFFGPT XAUUSD STRATEGY SCAN"]
 
     symbol = "XAUUSD"
@@ -431,7 +431,8 @@ async def run_scan():
                     f"Confluence: {name}\n"
                     f"Direction: {direction or 'NOT CONFIRMED'}"
                 )
-                print(alert)
+                if chat_id:
+    await send_message(chat_id, alert)
 
             previous_checks[name] = passed
         
