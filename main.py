@@ -87,11 +87,10 @@ MACRO_WINDOWS = [
 
 
 def get_snr(candles):
-    if len(candles) < 15:
+    if len(candles) < 14:
         return None
 
-    # Exclude the currently forming H4 candle
-    recent = candles[1:15]
+    recent = candles[:14]
 
     return {
         "resistance": max(float(c["high"]) for c in recent),
