@@ -286,12 +286,16 @@ async def run_scan():
         snr_ok = bool(snr)
         direction = None
         break_ok = False
+        
         debug_info = (
             f"\nH4 Resistance: {snr['resistance']}"
             f"\nH4 Support: {snr['support']}"
             f"\nH1 Open: {float(h1[0]['open'])}"
+            f"\nH1 High: {float(h1[0]['high'])}"
+            f"\nH1 Low: {float(h1[0]['low'])}"
             f"\nH1 Close: {float(h1[0]['close'])}"
         ) if snr else "\nSNR unavailable"
+
 
         if snr_ok:
             open_h1 = float(h1[0]["open"])
