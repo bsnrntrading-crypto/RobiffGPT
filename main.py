@@ -652,17 +652,16 @@ async def telegram(request: Request):
             reply = f"Your Telegram chat ID: {chat_id}"
 
 
+        
         elif command.startswith("/history"):
             history = load_history()
 
             if history:
                 reply = "ROBIFFGPT SIGNAL HISTORY\n\n"
-                reply += "\n\n".join(
-    f"{item.get('time', 'Unknown time')}\n{item.get('report', '')}"
-    for item in history[-10:]
-)
+                reply += "\n\n".join(str(item) for item in history[-10:])
             else:
                 reply = "No previous signals recorded yet."
+
 
         
         elif command.startswith("/status"):
