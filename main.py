@@ -686,7 +686,7 @@ async def telegram(request: Request):
             else:
                 reply = "No scan history yet."
         elif command.startswith("/help"):
-            reply = "Commands:\n/start\n/id\n/status\n/scan\n/help"
+            reply = "Commands:\n/start\n/id\n/status\n/scan\n/history\n/help"
 
         else:
             reply = "Unknown command. Send /help."
