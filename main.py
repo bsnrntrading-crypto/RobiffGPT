@@ -608,7 +608,9 @@ async def run_scan(chat_id=None):
                 f"\nSTOP LOSS: {trade_levels['stop_loss']}"
                 f"\nTP1 (1R): {trade_levels['tp1']}"
                 f"\nTP2 (2R): {trade_levels['tp2']}"
-                f"\nBREAKEVEN AT: {trade_levels['breakeven']}"
+                f"\nBREAKEVEN PRICE: {trade_levels['breakeven']}"
+                f"\nBREAKEVEN TRIGGER (1R): {trade_levels['breakeven_trigger']}"
+                f"\nRISK-REWARD: {trade_levels['rr']}"
                 f"\nM5 IFVG: {'CONFIRMED' if ifvg_ok else 'NOT CONFIRMED'}"
             )
 
