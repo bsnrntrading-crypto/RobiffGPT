@@ -630,14 +630,38 @@ async def run_scan(chat_id=None):
 
                 if chat_id:
                     await send_message(chat_id, alert)
-
+ 
         else:
             results.append(
                 "\nSIGNAL: WAIT - CORE CONDITIONS NOT COMPLETE"
             )
 
-        previous_checks["FINAL_ENTRY"] = bool(entry_ready and direction)
+        missing = []
 
+        if not snr_ok:
+            missing.append("H4 SNR")
+
+        if not break_ok:
+            missing.append("H1 BREAK")
+
+        if not fvg_ok:
+            missing.append("FVG")
+
+        if not mss_ok:
+            missing.append("MSS")
+
+        if not (sweep_ok or macro_ok):
+            missing.append("SWEEP OR MACRO")
+
+        results.append(
+            "\nROBIFFGPT TECHNICAL OPINION:"
+            "\nSetup is incomplete. Wait for confirmation."
+            f"\nMissing conditions: {', '.join(missing)}"
+        )
+
+    previous_checks["FINAL_ENTRY"] = bool(entry_ready and direction)
+
+    
 
     except Exception as error:
         results.append(
