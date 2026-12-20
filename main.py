@@ -659,7 +659,7 @@ async def run_scan(chat_id=None):
             f"\nMissing conditions: {', '.join(missing)}"
         )
 
-    previous_checks["FINAL_ENTRY"] = bool(entry_ready and direction)
+        previous_checks["FINAL_ENTRY"] = bool(entry_ready and direction)
 
     
 
