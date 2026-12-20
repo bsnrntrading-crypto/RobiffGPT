@@ -589,14 +589,16 @@ async def run_scan(chat_id=None):
             f"\nCONFLUENCES CONFIRMED: {confirmed_count}/{len(checks)}"
         )
 
-        entry_ready = (
-            snr_ok
-            and break_ok
-            and fvg_ok
-            and mss_ok
-            and sweep_ok
-            and trade_levels is not None
-        )
+        
+entry_ready = (
+    snr_ok
+    and break_ok
+    and fvg_ok
+    and mss_ok
+    and (sweep_ok or macro_ok)
+    and trade_levels is not None
+)
+
 
         if entry_ready and direction:
             results.append(
