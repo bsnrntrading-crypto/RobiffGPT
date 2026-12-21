@@ -9,6 +9,7 @@ from fastapi import FastAPI, Request
 from fastapi.responses import HTMLResponse
 from contextlib import asynccontextmanager
 previous_checks = {}
+previous_direction = None
 AUTO_CHAT_ID = None
 HISTORY_FILE = "signal_history.json"
 from fastapi import FastAPI
