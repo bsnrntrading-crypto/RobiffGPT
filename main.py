@@ -580,7 +580,7 @@ async def run_scan(chat_id=None):
         if chat_id:
             await send_message(chat_id, alert)
 
-             previous_checks[name] = passed
+            previous_checks[name] = passed
 
 
         
