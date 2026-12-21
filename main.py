@@ -560,20 +560,28 @@ async def run_scan(chat_id=None):
             status = "CONFIRMED" if passed else "NOT CONFIRMED"
             results.append(f"{name}: {status}")
         
-        global previous_checks
+        
+global previous_checks
 
-        for name, passed in checks:
-            if passed and not previous_checks.get(name, False):
-                alert = (
-                    f"🔔 ROBIFFGPT NEW CONFIRMATION\n\n"
-                    f"Pair: {symbol}\n"
-                    f"Confluence: {name}\n"
-                    f"Direction: {direction or 'NOT CONFIRMED'}"
-                )
-                if chat_id:
-                    await send_message(chat_id, alert)
+confirmed_count = sum(1 for name, passed in checks if passed)
+total_checks = len(checks)
 
-            previous_checks[name] = passed
+for name, passed in checks:
+    if passed and not previous_checks.get(name, False):
+        alert = (
+            f"🔔 ROBIFFGPT NEW CONFIRMATION\n\n"
+            f"Pair: {symbol}\n"
+            f"Confluence: {name}\n"
+            f"Direction: {direction or 'NOT CONFIRMED'}\n"
+            f"Progress: {confirmed_count}/{total_checks}\n"
+            f"Status: SETUP DEVELOPING"
+        )
+
+        if chat_id:
+            await send_message(chat_id, alert)
+
+    previous_checks[name] = passed
+
 
         
         confirmed_count = sum([
