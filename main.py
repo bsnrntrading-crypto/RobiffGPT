@@ -564,6 +564,23 @@ async def run_scan(chat_id=None):
         
         global previous_checks, previous_direction
 
+        
+        if previous_direction and direction and direction != previous_direction:
+            alert = (
+                f"⚠️ ROBIFFGPT SETUP INVALIDATION\n\n"
+                f"Pair: {symbol}\n"
+                f"Previous Direction: {previous_direction}\n"
+                f"New Direction: {direction}\n"
+                f"Warning: Previous setup direction changed."
+            )
+
+            if chat_id:
+                await send_message(chat_id, alert)
+
+        if direction:
+            previous_direction = direction
+
+        
         confirmed_count = sum(1 for name, passed in checks if passed)
         if confirmed_count >= 6:
             setup_quality = "STRONG"
