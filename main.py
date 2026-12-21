@@ -713,6 +713,7 @@ async def run_scan(chat_id=None):
                 "\nSIGNAL: WAIT - CORE CONDITIONS NOT COMPLETE"
             )
 
+        
         missing = []
 
         if not snr_ok:
@@ -722,13 +723,20 @@ async def run_scan(chat_id=None):
             missing.append("H1 BREAK")
 
         if not fvg_ok:
-            missing.append("FVG")
+            missing.append("H1/M30 FVG")
 
         if not mss_ok:
-            missing.append("MSS")
+            missing.append("M15/M5 MSS")
 
-        if not (sweep_ok or macro_ok):
-            missing.append("SWEEP OR MACRO")
+        if not macro_ok:
+            missing.append("ICT MACRO")
+
+        if not sweep_ok:
+            missing.append("M5 LIQUIDITY SWEEP")
+
+        if not ifvg_ok:
+            missing.append("M5 IFVG")
+
 
         results.append(
             "\nROBIFFGPT TECHNICAL OPINION:"
