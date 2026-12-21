@@ -765,9 +765,11 @@ async def run_scan(chat_id=None):
             if current_price < snr["support"]:
                 momentum_view = "Bearish breakout - watch for support retest."
                 late_entry_warning = (
-                    "CAUTION - Price is below H4 support. "
-                    "Avoid chasing; watch for a retest."
+                    "CAUTION - Possible late SELL entry; watch for retest."
+                    if current_price < snr["support"]
+                    else "No late-entry warning from H4 support position."
                 )
+
 
             else:
                 momentum_view = "Bearish bias - price remains near support."
