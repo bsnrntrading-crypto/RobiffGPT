@@ -786,6 +786,7 @@ async def run_scan(chat_id=None):
             "\nROBIFFGPT MARKET ANALYSIS:"
             f"\nMarket View: {market_view}"
             f"\nMomentum & Retest: {momentum_view}"
+            f"\nLate Entry: {late_entry_warning}"
             f"\nCurrent Price: {current_price}"
             f"\nDirection: {direction or 'NOT CONFIRMED'}"
             "\nBUY Scenario: Wait for H1 body close above H4 resistance, then FVG and MSS."
