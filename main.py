@@ -632,6 +632,23 @@ async def run_scan(chat_id=None):
             and trade_levels is not None
         )
 
+        if confirmed_count == 5 and not previous_checks.get("FIVE_OF_SEVEN", False):
+            alert = (
+                f"⚡ ROBIFFGPT SETUP NEAR ENTRY\n\n"
+                f"Pair: {symbol}\n"
+                f"Direction: {direction}\n"
+                f"Confluences: {confirmed_count}/7\n"
+                f"Setup Quality: {setup_quality}\n"
+                f"Status: WAITING FOR ENTRY"
+            )
+
+            if chat_id:
+                await send_message(chat_id, alert)
+
+            previous_checks["FIVE_OF_SEVEN"] = True
+
+        elif confirmed_count < 5:
+            previous_checks["FIVE_OF_SEVEN"] = False
 
         if entry_ready and direction:
             results.append(
