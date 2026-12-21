@@ -737,12 +737,18 @@ async def run_scan(chat_id=None):
         if not ifvg_ok:
             missing.append("M5 IFVG")
 
-
+        
         results.append(
-            "\nROBIFFGPT TECHNICAL OPINION:"
-            "\nSetup is incomplete. Wait for confirmation."
-            f"\nMissing conditions: {', '.join(missing)}"
+            "\nROBIFFGPT MARKET ANALYSIS:"
+            "\nMarket View: Price is trading inside or near the H4 SNR zone."
+            f"\nDirection: {direction}"
+            "\nBUY Scenario: Wait for H1 body close above H4 resistance, then FVG and MSS."
+            "\nSELL Scenario: Wait for H1 body close below H4 support, then FVG and MSS."
+            "\nTrading Action: WAIT - No confirmed entry."
+            f"\nMissing Conditions: {', '.join(missing)}"
         )
+
+        
 
         previous_checks["FINAL_ENTRY"] = bool(entry_ready and direction)
 
