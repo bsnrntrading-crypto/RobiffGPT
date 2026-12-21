@@ -738,15 +738,39 @@ async def run_scan(chat_id=None):
             missing.append("M5 IFVG")
 
         
+        
+        current_price = float(h1[0]["close"])
+        zone_range = snr["resistance"] - snr["support"]
+
+        if zone_range > 0:
+            resistance_distance = (
+                snr["resistance"] - current_price
+            ) / zone_range * 100
+
+            support_distance = (
+                current_price - snr["support"]
+            ) / zone_range * 100
+
+            if resistance_distance <= 20:
+                market_view = "Price is near H4 resistance."
+            elif support_distance <= 20:
+                market_view = "Price is near H4 support."
+            else:
+                market_view = "Price is in the middle of the H4 SNR zone."
+        else:
+            market_view = "H4 SNR zone is invalid."
+
         results.append(
             "\nROBIFFGPT MARKET ANALYSIS:"
-            "\nMarket View: Price is trading inside or near the H4 SNR zone."
+            f"\nMarket View: {market_view}"
+            f"\nCurrent Price: {current_price}"
             f"\nDirection: {direction or 'NOT CONFIRMED'}"
             "\nBUY Scenario: Wait for H1 body close above H4 resistance, then FVG and MSS."
             "\nSELL Scenario: Wait for H1 body close below H4 support, then FVG and MSS."
             "\nTrading Action: WAIT - No confirmed entry."
             f"\nMissing Conditions: {', '.join(missing)}"
         )
+
 
         
 
