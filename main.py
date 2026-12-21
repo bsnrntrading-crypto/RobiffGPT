@@ -608,14 +608,17 @@ async def run_scan(chat_id=None):
 
 
         
+        
         confirmed_count = sum([
             snr_ok,
             break_ok,
             fvg_ok,
             mss_ok,
+            macro_ok,
             sweep_ok,
             ifvg_ok
-        ])
+         ])
+
 
         
         results.append(
