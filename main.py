@@ -760,7 +760,7 @@ async def run_scan(chat_id=None):
         else:
             market_view = "H4 SNR zone is invalid."
 
-        
+        late_entry_warning = "No late-entry warning."
         if direction == "SELL":
             if current_price < snr["support"]:
                 momentum_view = "Bearish breakout - watch for support retest."
