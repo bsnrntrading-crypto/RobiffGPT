@@ -7,10 +7,10 @@ import os
 from datetime import datetime
 from fastapi import FastAPI, Request
 from fastapi.responses import HTMLResponse
-
+from contextlib import asynccontextmanager
 previous_checks = {}
 HISTORY_FILE = "signal_history.json"
-
+from fastapi import FastAPI
 app = FastAPI(title="RobiffGPT")
 previous_signals = set()
 TOKEN = os.getenv("TELEGRAM_BOT_TOKEN", "")
