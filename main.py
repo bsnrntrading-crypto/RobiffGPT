@@ -564,6 +564,12 @@ async def run_scan(chat_id=None):
         global previous_checks
 
         confirmed_count = sum(1 for name, passed in checks if passed)
+        if confirmed_count >= 6:
+            setup_quality = "STRONG"
+        elif confirmed_count >= 5:
+            setup_quality = "GOOD"
+        else:
+            setup_quality = "WEAK"
         total_checks = len(checks)
 
         for name, passed in checks:
