@@ -562,7 +562,7 @@ async def run_scan(chat_id=None):
             results.append(f"{name}: {status}")
         
         
-        global previous_checks
+        global previous_checks, previous_direction
 
         confirmed_count = sum(1 for name, passed in checks if passed)
         if confirmed_count >= 6:
