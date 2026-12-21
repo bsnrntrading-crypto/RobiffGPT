@@ -760,6 +760,21 @@ async def run_scan(chat_id=None):
         else:
             market_view = "H4 SNR zone is invalid."
 
+        
+        if direction == "SELL":
+            if current_price < snr["support"]:
+                momentum_view = "Bearish breakout - watch for support retest."
+            else:
+                momentum_view = "Bearish bias - price remains near support."
+        elif direction == "BUY":
+            if current_price > snr["resistance"]:
+                momentum_view = "Bullish breakout - watch for resistance retest."
+            else:
+                momentum_view = "Bullish bias - price remains near resistance."
+        else:
+            momentum_view = "Momentum unconfirmed - wait for breakout."
+
+        
         results.append(
             "\nROBIFFGPT MARKET ANALYSIS:"
             f"\nMarket View: {market_view}"
