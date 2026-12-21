@@ -761,26 +761,26 @@ async def run_scan(chat_id=None):
             market_view = "H4 SNR zone is invalid."
 
         late_entry_warning = "No late-entry warning."
+        
         if direction == "SELL":
             if current_price < snr["support"]:
                 momentum_view = "Bearish breakout - watch for support retest."
-                late_entry_warning = (
-                    "CAUTION - Possible late SELL entry; watch for retest."
-                    if current_price < snr["support"]
-                    else "No late-entry warning from H4 support position."
-                )
-
-
+                late_entry_warning = "CAUTION - Possible late SELL entry; watch for retest."
             else:
                 momentum_view = "Bearish bias - price remains near support."
+                late_entry_warning = "No late-entry warning from H4 support position."
+
         elif direction == "BUY":
             if current_price > snr["resistance"]:
                 momentum_view = "Bullish breakout - watch for resistance retest."
+                late_entry_warning = "CAUTION - Possible late BUY entry; watch for retest."
             else:
                 momentum_view = "Bullish bias - price remains near resistance."
+                late_entry_warning = "No late-entry warning from H4 resistance position."
+
         else:
             momentum_view = "Momentum unconfirmed - wait for breakout."
-
+            late_entry_warning = "No direction confirmed."
         
         results.append(
             "\nROBIFFGPT MARKET ANALYSIS:"
