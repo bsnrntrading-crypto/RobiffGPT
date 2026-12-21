@@ -635,6 +635,8 @@ async def run_scan(chat_id=None):
                     f"TP1: {trade_levels['tp1']}\n"
                     f"TP2: {trade_levels['tp2']}\n"
                     f"Breakeven: {trade_levels['breakeven']}\n"
+                    f"Risk-Reward: {trade_levels['rr']}\n"
+                    f"Confluences: {confirmed_count}/7\n"
                 )
 
                 if chat_id:
