@@ -600,11 +600,11 @@ async def run_scan(chat_id=None):
 
         
         entry_ready = (
-            snr_ok
+            direction in ("BUY", "SELL")
             and break_ok
             and fvg_ok
             and mss_ok
-            and (sweep_ok or macro_ok)
+            and confirmed_count >= 5
             and trade_levels is not None
         )
 
