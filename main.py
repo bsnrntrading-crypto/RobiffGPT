@@ -626,6 +626,16 @@ async def run_scan(chat_id=None):
         )
 
         
+        if confirmed_count <= 2:
+            signal_strength = "WEAK"
+        elif confirmed_count <= 4:
+            signal_strength = "MEDIUM"
+        else:
+            signal_strength = "STRONG"
+
+        results.append(f"Signal Strength: {signal_strength}")
+
+        
         entry_ready = (
             direction in ("BUY", "SELL")
             and break_ok
