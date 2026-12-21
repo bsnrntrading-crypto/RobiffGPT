@@ -663,6 +663,15 @@ async def run_scan(chat_id=None):
         elif confirmed_count < 5:
             previous_checks["FIVE_OF_SEVEN"] = False
 
+        
+        if signal_strength == "STRONG":
+            trading_opinion = "FAVORABLE - Strong confluence alignment"
+        elif signal_strength == "MEDIUM":
+            trading_opinion = "CAUTION - Wait for stronger confirmation"
+        else:
+            trading_opinion = "WEAK - Avoid premature entry"
+
+        
         if entry_ready and direction:
             results.append(
                 f"\nSIGNAL: {direction} - ENTRY READY"
