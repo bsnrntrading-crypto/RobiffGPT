@@ -675,6 +675,8 @@ async def run_scan(chat_id=None):
         if entry_ready and direction:
             results.append(
                 f"\nSIGNAL: {direction} - ENTRY READY"
+                f"\nSIGNAL STRENGTH: {signal_strength}"
+                f"\nROBIFFGPT OPINION: {trading_opinion}"
             )
 
             results.append(
