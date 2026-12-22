@@ -805,7 +805,11 @@ async def run_scan(chat_id=None):
 
     
 
+    
     except Exception as error:
+        import traceback
+        traceback.print_exc()
+
         results.append(
             f"\nXAUUSD ERROR: {type(error).__name__}: {error}"
         )
@@ -815,6 +819,7 @@ async def run_scan(chat_id=None):
     save_signal_history(report)
 
     return report
+
 
 
 
