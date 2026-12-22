@@ -150,7 +150,7 @@ def get_snr(candles, current_price=None):
     if current_price is None:
         current_price = float(recent[0]["close"])
 
-    resistance_above = [
+        resistance_above = [
         price for price in resistance_zones
         if price > current_price
     ]
@@ -160,12 +160,34 @@ def get_snr(candles, current_price=None):
         if price < current_price
     ]
 
-    if not resistance_above and not support_below:
+    resistance_below = [
+        price for price in resistance_zones
+        if price <= current_price
+    ]
+
+    support_above = [
+        price for price in support_zones
+        if price >= current_price
+    ]
+
+    resistance = (
+        min(resistance_above)
+        if resistance_above
+        else max(resistance_below, default=None)
+    )
+
+    support = (
+        max(support_below)
+        if support_below
+        else min(support_above, default=None)
+    )
+
+    if resistance is None or support is None:
         return None
 
     return {
-        "resistance": min(resistance_above) if resistance_above else None,
-        "support": max(support_below) if support_below else None,
+        "resistance": resistance,
+        "support": support,
         "resistance_zones": resistance_zones,
         "support_zones": support_zones
     }
