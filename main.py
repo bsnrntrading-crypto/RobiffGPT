@@ -748,7 +748,7 @@ async def run_scan(chat_id=None):
         else:
             zone_range = None
 
-        if zone_range > 0:
+        if zone_range is not None and zone_range > 0:
             resistance_distance = (
                 snr["resistance"] - current_price
             ) / zone_range * 100
