@@ -569,55 +569,53 @@ async def run_scan(chat_id=None):
         ifvg_ok = bool(direction and ifvg == direction)
         
     
-sweep_levels = None
+        
+        sweep_levels = None
 
-if direction and sweep_ok:
-    sweep_levels = get_sweep_levels(m5, direction)
+        if direction and sweep_ok:
+            sweep_levels = get_sweep_levels(m5, direction)
 
-trade_levels = None
+        trade_levels = None
+        entry = None
+        stop_loss = None
 
-if direction in ("BUY", "SELL"):
+        if direction in ("BUY", "SELL"):
 
-    if sweep_levels:
-        entry = sweep_levels["entry_reference"]
-        stop_loss = sweep_levels["sweep_extreme"]
+            if sweep_levels:
+                entry = sweep_levels["entry_reference"]
+                stop_loss = sweep_levels["sweep_extreme"]
 
-    else:
-        completed_m5 = m5[1:]
-        swings = get_swings(completed_m5)
-
-        if direction == "BUY":
-            swing_lows = [
-                price for kind, price in swings
-                if kind == "low"
-            ]
-
-            if swing_lows:
-                entry = float(completed_m5[0]["close"])
-                stop_loss = swing_lows[-1]
             else:
-                entry = None
-                stop_loss = None
+                completed_m5 = m5[1:]
+                swings = get_swings(completed_m5)
 
-        else:
-            swing_highs = [
-                price for kind, price in swings
-                if kind == "high"
-            ]
+                if direction == "BUY":
+                    swing_lows = [
+                        price for kind, price in swings
+                        if kind == "low"
+                    ]
 
-            if swing_highs:
-                entry = float(completed_m5[0]["close"])
-                stop_loss = swing_highs[-1]
-            else:
-                entry = None
-                stop_loss = None
+                    if swing_lows:
+                        entry = float(completed_m5[0]["close"])
+                        stop_loss = swing_lows[-1]
 
-    if entry is not None and stop_loss is not None:
-        trade_levels = calculate_trade_levels(
-            entry,
-            stop_loss,
-            direction
-        )
+                elif direction == "SELL":
+                    swing_highs = [
+                        price for kind, price in swings
+                        if kind == "high"
+                    ]
+
+                    if swing_highs:
+                        entry = float(completed_m5[0]["close"])
+                        stop_loss = swing_highs[-1]
+
+            if entry is not None and stop_loss is not None:
+                trade_levels = calculate_trade_levels(
+                    entry,
+                    stop_loss,
+                    direction
+                )
+
 
         
         checks = [
