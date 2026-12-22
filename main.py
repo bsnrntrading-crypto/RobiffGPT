@@ -108,8 +108,9 @@ MACRO_WINDOWS = [
 
 
 
+
 def get_snr(candles, current_price=None):
-    if len(candles) < 50:
+    if not candles or len(candles) < 50:
         return None
 
     recent = candles[:50]
@@ -120,16 +121,13 @@ def get_snr(candles, current_price=None):
     resistance_levels = []
     support_levels = []
 
-    # Detect swing highs and swing lows
     for i in range(2, len(recent) - 2):
-
         if highs[i] > max(highs[i-2:i]) and highs[i] > max(highs[i+1:i+3]):
             resistance_levels.append(highs[i])
 
         if lows[i] < min(lows[i-2:i]) and lows[i] < min(lows[i+1:i+3]):
             support_levels.append(lows[i])
 
-    # Group nearby price levels
     def group_zones(levels):
         zones = []
 
@@ -150,7 +148,7 @@ def get_snr(candles, current_price=None):
     if current_price is None:
         current_price = float(recent[0]["close"])
 
-        resistance_above = [
+    resistance_above = [
         price for price in resistance_zones
         if price > current_price
     ]
@@ -185,12 +183,16 @@ def get_snr(candles, current_price=None):
     if resistance is None or support is None:
         return None
 
+    if support >= resistance:
+        return None
+
     return {
         "resistance": resistance,
         "support": support,
         "resistance_zones": resistance_zones,
         "support_zones": support_zones
     }
+
 
 
 
