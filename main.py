@@ -709,7 +709,7 @@ async def run_scan(chat_id=None):
         results.append(
             f"\nCONFLUENCES CONFIRMED: {confirmed_count}/{len(checks)}"
         )
-
+        results.append(f"\nSETUP QUALITY: {setup_quality}")
         
         if confirmed_count <= 2:
             signal_strength = "WEAK"
