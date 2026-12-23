@@ -886,7 +886,7 @@ async def run_scan(chat_id=None):
             f"\nDirection: {direction or 'NOT CONFIRMED'}"
             "\nBUY Scenario: Wait for H1 body close above H4 resistance, then FVG and MSS."
             "\nSELL Scenario: Wait for H1 body close below H4 support, then FVG and MSS."
-            "\nTrading Action: WAIT - No confirmed entry."
+            f"\nTrading Action: {signal_status}"
             f"\nMissing Conditions: {', '.join(missing)}"
         )
 
