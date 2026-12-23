@@ -733,7 +733,8 @@ async def run_scan(chat_id=None):
             signal_strength = "STRONG"
 
         results.append(f"Signal Strength: {signal_strength}")
-
+        results.append(f"BUY Confidence: {buy_confidence}")
+        results.append(f"SELL Confidence: {sell_confidence}")
         
         entry_ready = (
             direction in ("BUY", "SELL")
