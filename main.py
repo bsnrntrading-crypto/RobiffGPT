@@ -680,12 +680,7 @@ async def run_scan(chat_id=None):
             ("M5 IFVG", ifvg_ok),
         ]
 
-        for name, passed in checks:
-            if passed:
-                if direction == "BUY":
-                    buy_confidence += 1
-                elif direction == "SELL":
-                    sell_confidence += 1
+        
 
         results.append(
             f"\nDirection: {direction or 'NOT CONFIRMED'}"
