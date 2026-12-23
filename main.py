@@ -546,16 +546,29 @@ async def run_scan(chat_id=None):
         fvg_h1 = detect_fvg(h1)
         fvg_m30 = detect_fvg(m30)
 
-        fvg_ok = False
-        if direction:
-            fvg_ok = any(
-                fvg and (
-                    (direction == "BUY" and fvg["type"] == "bullish")
-                    or
-                    (direction == "SELL" and fvg["type"] == "bearish")
-                )
-                for fvg in [fvg_h1, fvg_m30]
-            )
+        fvg_ok = any(
+            fvg and fvg["type"] == "bullish"
+            for fvg in [fvg_h1, fvg_m30]
+        ) if direction == "BUY" else any(
+            fvg and fvg["type"] == "bearish"
+            for fvg in [fvg_h1, fvg_m30]
+        ) if direction == "SELL" else False
+
+        buy_fvg_ok = any(
+            fvg and fvg["type"] == "bullish"
+            for fvg in [fvg_h1, fvg_m30]
+        )
+
+        sell_fvg_ok = any(
+            fvg and fvg["type"] == "bearish"
+            for fvg in [fvg_h1, fvg_m30]
+        )
+
+        if buy_fvg_ok:
+            buy_confidence += 1
+
+        if sell_fvg_ok:
+            sell_confidence += 1
 
         mss_m15 = detect_mss(m15)
         mss_m5 = detect_mss(m5)
