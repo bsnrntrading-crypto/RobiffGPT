@@ -799,7 +799,9 @@ async def run_scan(chat_id=None):
             scenario_strength = "STRONG"
 
         results.append(f"Scenario Strength: {scenario_strength}")
-        
+        results.append(
+            f"AI Scenario Opinion: {preferred_scenario} - {scenario_strength}"
+        )
         entry_ready = (
             direction in ("BUY", "SELL")
             and break_ok
