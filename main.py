@@ -770,11 +770,9 @@ async def run_scan(chat_id=None):
         )
         results.append(f"\nSETUP QUALITY: {setup_quality}")
         
-        if direction not in ("BUY", "SELL"):
-            signal_strength = "NONE"
-        elif confirmed_count <= 2:
+        if max(buy_confidence, sell_confidence) <= 2:
             signal_strength = "WEAK"
-        elif confirmed_count <= 4:
+        elif max(buy_confidence, sell_confidence) <= 4:
             signal_strength = "MEDIUM"
         else:
             signal_strength = "STRONG"
