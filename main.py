@@ -789,21 +789,21 @@ async def run_scan(chat_id=None):
                     await send_message(chat_id, alert)
  
                 else:
-            if not direction:
-                signal_status = "SETUP DEVELOPING - WAIT FOR H1 BREAK"
-            elif confirmed_count >= 5:
-                signal_status = "SETUP NEAR ENTRY - WAIT FOR FINAL CONDITIONS"
-            elif confirmed_count >= 3:
-                signal_status = "SETUP DEVELOPING - WATCH FOR CONFIRMATION"
-            else:
-                signal_status = "WAIT - CORE CONDITIONS NOT COMPLETE"
+                    if not direction:
+                        signal_status = "SETUP DEVELOPING - WAIT FOR H1 BREAK"
+                    elif confirmed_count >= 5:
+                        signal_status = "SETUP NEAR ENTRY - WAIT FOR FINAL CONDITIONS"
+                    elif confirmed_count >= 3:
+                        signal_status = "SETUP DEVELOPING - WATCH FOR CONFIRMATION"
+                    else:
+                        signal_status = "WAIT - CORE CONDITIONS NOT COMPLETE"
 
-            results.append(
-                f"\nSIGNAL: {signal_status}"
-                f"\nDIRECTION: {direction or 'NOT CONFIRMED'}"
-                f"\nPROGRESS: {confirmed_count}/7"
-                f"\nSTRENGTH: {signal_strength}"
-            )
+                    results.append(
+                        f"\nSIGNAL: {signal_status}"
+                        f"\nDIRECTION: {direction or 'NOT CONFIRMED'}"
+                        f"\nPROGRESS: {confirmed_count}/7"
+                        f"\nSTRENGTH: {signal_strength}"
+                    )
 
         
         missing = []
