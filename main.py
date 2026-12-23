@@ -751,7 +751,7 @@ async def run_scan(chat_id=None):
         else:
             trading_opinion = "WEAK - Avoid premature entry"
 
-        signal_status = "ENTRY READY"
+        signal_status = "WAIT - CORE CONDITIONS NOT COMPLETE"
         
         if entry_ready and direction:
             results.append(
