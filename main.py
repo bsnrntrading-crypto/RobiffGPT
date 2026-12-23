@@ -738,12 +738,12 @@ async def run_scan(chat_id=None):
                     f"Direction: {direction or 'NOT CONFIRMED'}\n"
                     f"Progress: {confirmed_count}/{total_checks}\n"
                     f"Status: SETUP DEVELOPING"
-        )
+                )
 
-        if chat_id:
-            await send_message(chat_id, alert)
+                if chat_id:
+                    await send_message(chat_id, alert)
 
-        previous_checks[name] = passed
+            previous_checks[name] = passed
 
 
         
