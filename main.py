@@ -778,8 +778,8 @@ async def run_scan(chat_id=None):
             signal_strength = "STRONG"
 
         results.append(f"Signal Strength: {signal_strength}")
-        results.append(f"BUY Confidence: {buy_confidence}")
-        results.append(f"SELL Confidence: {sell_confidence}")
+        results.append(f"BUY Confidence: {buy_confidence}/7")
+        results.append(f"SELL Confidence: {sell_confidence}/7")
 
                 
         if buy_confidence > sell_confidence:
