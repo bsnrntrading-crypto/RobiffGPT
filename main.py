@@ -510,6 +510,9 @@ async def run_scan(chat_id=None):
         break_reason = "WAIT - H1 candle inside H4 SNR"
         buy_confidence = 0
         sell_confidence = 0
+        if snr_ok:
+            buy_confidence += 1
+            sell_confidence += 1
         debug_info = (
             f"\nH4 Resistance: {snr['resistance']}"
             f"\nH4 Support: {snr['support']}"
