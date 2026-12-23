@@ -573,9 +573,18 @@ async def run_scan(chat_id=None):
         mss_m15 = detect_mss(m15)
         mss_m5 = detect_mss(m5)
 
+        buy_mss_ok = "BUY" in [mss_m15, mss_m5]
+        sell_mss_ok = "SELL" in [mss_m15, mss_m5]
+
         mss_ok = bool(
             direction and direction in [mss_m15, mss_m5]
         )
+
+        if buy_mss_ok:
+            buy_confidence += 1
+
+        if sell_mss_ok:
+            sell_confidence += 1
 
         active_macro = get_active_macro()
         macro_ok = bool(active_macro)
