@@ -662,13 +662,18 @@ async def run_scan(chat_id=None):
 
         
         confirmed_count = sum(1 for name, passed in checks if passed)
-        if confirmed_count >= 6:
-            setup_quality = "STRONG"
-        elif confirmed_count >= 5:
-            setup_quality = "GOOD"
-        else:
-            setup_quality = "WEAK"
         total_checks = len(checks)
+
+        if confirmed_count >= 6 and direction in ("BUY", "SELL"):
+            setup_quality = "STRONG"
+        elif confirmed_count >= 5 and direction in ("BUY", "SELL"):
+            setup_quality = "GOOD"
+        elif confirmed_count >= 3 and direction in ("BUY", "SELL"):
+            setup_quality = "DEVELOPING"
+        elif confirmed_count >= 1:
+            setup_quality = "EARLY SETUP"
+        else:
+            setup_quality = "NO SETUP"
 
         for name, passed in checks:
             if passed and not previous_checks.get(name, False):
