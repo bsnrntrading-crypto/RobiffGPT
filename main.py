@@ -751,7 +751,16 @@ async def run_scan(chat_id=None):
         else:
             trading_opinion = "WEAK - Avoid premature entry"
 
-        signal_status = "WAIT - CORE CONDITIONS NOT COMPLETE"
+        if entry_ready and direction:
+            signal_status = f"{direction} - ENTRY READY"
+        elif not direction:
+            signal_status = "SETUP DEVELOPING - WAIT FOR H1 BREAK"
+        elif confirmed_count >= 5:
+            signal_status = "SETUP NEAR ENTRY - WAIT FOR FINAL CONDITIONS"
+        elif confirmed_count >= 3:
+            signal_status = "SETUP DEVELOPING - WATCH FOR CONFIRMATION"
+        else:
+            signal_status = "WAIT - CORE CONDITIONS NOT COMPLETE"
         
         if entry_ready and direction:
             results.append(
