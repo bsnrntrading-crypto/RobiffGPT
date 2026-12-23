@@ -603,7 +603,17 @@ async def run_scan(chat_id=None):
             sell_confidence += 1
 
         ifvg = detect_ifvg(m5)
+
+        buy_ifvg_ok = ifvg == "BUY"
+        sell_ifvg_ok = ifvg == "SELL"
+
         ifvg_ok = bool(direction and ifvg == direction)
+
+        if buy_ifvg_ok:
+            buy_confidence += 1
+
+        if sell_ifvg_ok:
+            sell_confidence += 1
         
     
         
