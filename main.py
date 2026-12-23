@@ -590,7 +590,17 @@ async def run_scan(chat_id=None):
         macro_ok = bool(active_macro)
 
         sweep = detect_sweep(m5)
+
+        buy_sweep_ok = sweep == "BUY"
+        sell_sweep_ok = sweep == "SELL"
+
         sweep_ok = bool(direction and sweep == direction)
+
+        if buy_sweep_ok:
+            buy_confidence += 1
+
+        if sell_sweep_ok:
+            sell_confidence += 1
 
         ifvg = detect_ifvg(m5)
         ifvg_ok = bool(direction and ifvg == direction)
