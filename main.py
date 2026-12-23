@@ -777,6 +777,16 @@ async def run_scan(chat_id=None):
         results.append(f"Signal Strength: {signal_strength}")
         results.append(f"BUY Confidence: {buy_confidence}")
         results.append(f"SELL Confidence: {sell_confidence}")
+
+                
+        if buy_confidence > sell_confidence:
+            preferred_scenario = "BUY"
+        elif sell_confidence > buy_confidence:
+            preferred_scenario = "SELL"
+        else:
+            preferred_scenario = "NEUTRAL"
+
+        results.append(f"Preferred Scenario: {preferred_scenario}")
         
         entry_ready = (
             direction in ("BUY", "SELL")
