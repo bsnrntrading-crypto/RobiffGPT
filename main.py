@@ -539,9 +539,11 @@ async def run_scan(chat_id=None):
                 break_ok = True
                 break_reason = "SELL - H1 body below H4 support"
 
-            if direction == "BUY":
+                        
+            if resistance is not None and close_h1 > resistance:
                 buy_confidence += 2
-            elif direction == "SELL":
+
+            if support is not None and close_h1 < support:
                 sell_confidence += 2
 
 
