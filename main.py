@@ -774,6 +774,17 @@ async def run_scan(chat_id=None):
         results.append(f"Preferred Scenario: {preferred_scenario}")
 
         if preferred_scenario == "NEUTRAL":
+            market_bias = "NEUTRAL - NO CLEAR ADVANTAGE"
+        elif max(buy_confidence, sell_confidence) <= 2:
+            market_bias = f"{preferred_scenario} BIAS - WEAK"
+        elif max(buy_confidence, sell_confidence) <= 4:
+            market_bias = f"{preferred_scenario} BIAS - DEVELOPING"
+        else:
+            market_bias = f"{preferred_scenario} BIAS - STRONG"
+
+        results.append(f"AI Market Bias: {market_bias}")
+        
+        if preferred_scenario == "NEUTRAL":
             scenario_strength = "NEUTRAL"
         elif max(buy_confidence, sell_confidence) <= 2:
             scenario_strength = "WEAK"
