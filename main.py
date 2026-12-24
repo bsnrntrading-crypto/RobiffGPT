@@ -773,7 +773,9 @@ async def run_scan(chat_id=None):
 
         results.append(f"Preferred Scenario: {preferred_scenario}")
 
-        if max(buy_confidence, sell_confidence) <= 2:
+        if preferred_scenario == "NEUTRAL":
+            scenario_strength = "NEUTRAL"
+        elif max(buy_confidence, sell_confidence) <= 2:
             scenario_strength = "WEAK"
         elif max(buy_confidence, sell_confidence) <= 4:
             scenario_strength = "MEDIUM"
