@@ -804,6 +804,15 @@ async def run_scan(chat_id=None):
         results.append(
             f"AI Scenario Opinion: {preferred_scenario} - {scenario_strength}"
         )
+
+
+        entry_distance_blocked = (
+            entry is not None
+            and stop_loss is not None
+            and trade_levels is None
+        )
+
+        
         entry_ready = (
             direction in ("BUY", "SELL")
             and break_ok
@@ -815,6 +824,8 @@ async def run_scan(chat_id=None):
 
         if entry_ready:
             entry_status = "READY - ENTRY CONDITIONS MET"
+        elif entry_distance_blocked:
+            entry_status = "WAIT - ENTRY TOO FAR FROM REFERENCE PRICE"
         elif direction in ("BUY", "SELL"):
             entry_status = "WAITING - SETUP NOT COMPLETE"
         else:
