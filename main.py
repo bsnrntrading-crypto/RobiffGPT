@@ -806,6 +806,15 @@ async def run_scan(chat_id=None):
             and trade_levels is not None
         )
 
+        if entry_ready:
+            entry_status = "READY - ENTRY CONDITIONS MET"
+        elif direction in ("BUY", "SELL"):
+            entry_status = "WAITING - SETUP NOT COMPLETE"
+        else:
+            entry_status = "WAITING - DIRECTION NOT CONFIRMED"
+
+        results.append(f"ENTRY STATUS: {entry_status}")
+        
         if confirmed_count == 5 and not previous_checks.get("FIVE_OF_SEVEN", False):
             alert = (
                 f"⚡ ROBIFFGPT SETUP NEAR ENTRY\n\n"
