@@ -169,13 +169,16 @@ def get_snr(candles, current_price=None):
     ], reverse=True)
 
     # Keep existing nearest SNR logic
+    
     resistance = (
         resistance_above[0]
         if resistance_above
         else max(
             [zone["price"] for zone in resistance_zones],
             default=None
-        )
+            )
+    )
+
 
     support = (
         support_below[0]
@@ -184,7 +187,7 @@ def get_snr(candles, current_price=None):
             [zone["price"] for zone in support_zones],
             default=None
         )
-
+    )
     if resistance is None or support is None:
         return None
 
