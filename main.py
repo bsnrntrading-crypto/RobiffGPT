@@ -122,13 +122,14 @@ def get_snr(candles, current_price=None):
     resistance_levels = []
     support_levels = []
 
-    for i in range(2, len(recent) - 2):
-
-        if highs[i] > max(highs[i-2:i]) and highs[i] > max(highs[i+1:i+3]):
+    
+    for i in range(3, len(recent) - 3):
+        if highs[i] >= max(highs[i-3:i]) and highs[i] > max(highs[i+1:i+4]):
             resistance_levels.append(highs[i])
 
-        if lows[i] < min(lows[i-2:i]) and lows[i] < min(lows[i+1:i+3]):
+        if lows[i] <= min(lows[i-3:i]) and lows[i] < min(lows[i+1:i+4]):
             support_levels.append(lows[i])
+
 
     def group_zones(levels):
         zones = []
