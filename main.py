@@ -111,10 +111,10 @@ MACRO_WINDOWS = [
 
 
 def get_snr(candles, current_price=None):
-    if not candles or len(candles) < 50:
+    if not candles or len(candles) < 100:
         return None
 
-    recent = candles[:50]
+    recent = candles[:100]
 
     highs = [float(c["high"]) for c in recent]
     lows = [float(c["low"]) for c in recent]
