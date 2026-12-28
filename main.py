@@ -158,28 +158,32 @@ def get_snr(candles, current_price=None):
 
     # Resistance levels above current price
     resistance_above = sorted([
-        price for price in resistance_zones
-        if price > current_price
+        zone["price"] for zone in resistance_zones
+        if zone["price"] > current_price
     ])
 
     # Support levels below current price
     support_below = sorted([
-        price for price in support_zones
-        if price < current_price
+        zone["price"] for zone in support_zones
+        if zone["price"] < current_price
     ], reverse=True)
 
     # Keep existing nearest SNR logic
     resistance = (
         resistance_above[0]
         if resistance_above
-        else max(resistance_zones, default=None)
-    )
+        else max(
+            [zone["price"] for zone in resistance_zones],
+            default=None
+        )
 
     support = (
         support_below[0]
         if support_below
-        else min(support_zones, default=None)
-    )
+        else min(
+            [zone["price"] for zone in support_zones],
+            default=None
+        )
 
     if resistance is None or support is None:
         return None
