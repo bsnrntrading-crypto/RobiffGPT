@@ -519,14 +519,22 @@ async def run_scan(chat_id=None):
         if snr_ok:
             buy_confidence += 1
             sell_confidence += 1
+        
         debug_info = (
             f"\nH4 Resistance: {snr['resistance']}"
             f"\nH4 Support: {snr['support']}"
+            f"\nH4 Resistance 1: {snr['resistance_1']}"
+            f"\nH4 Resistance 2: {snr['resistance_2']}"
+            f"\nH4 Resistance 3: {snr['resistance_3']}"
+            f"\nH4 Support 1: {snr['support_1']}"
+            f"\nH4 Support 2: {snr['support_2']}"
+            f"\nH4 Support 3: {snr['support_3']}"
             f"\nH1 Open: {float(h1[0]['open'])}"
             f"\nH1 High: {float(h1[0]['high'])}"
             f"\nH1 Low: {float(h1[0]['low'])}"
             f"\nH1 Close: {float(h1[0]['close'])}"
         ) if snr else "\nSNR unavailable"
+
 
         if snr_ok:
             open_h1 = float(h1[0]["open"])
