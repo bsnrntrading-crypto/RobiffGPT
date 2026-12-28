@@ -140,10 +140,15 @@ def get_snr(candles, current_price=None):
             else:
                 zones[-1].append(price)
 
+        
         return [
-            round(sum(zone) / len(zone), 3)
+            {
+                "price": round(sum(zone) / len(zone), 3),
+                "strength": len(zone)
+            }
             for zone in zones
         ]
+
 
     resistance_zones = group_zones(resistance_levels)
     support_zones = group_zones(support_levels)
