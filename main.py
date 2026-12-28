@@ -109,6 +109,7 @@ MACRO_WINDOWS = [
 
 
 
+
 def get_snr(candles, current_price=None):
     if not candles or len(candles) < 50:
         return None
@@ -122,6 +123,7 @@ def get_snr(candles, current_price=None):
     support_levels = []
 
     for i in range(2, len(recent) - 2):
+
         if highs[i] > max(highs[i-2:i]) and highs[i] > max(highs[i+1:i+3]):
             resistance_levels.append(highs[i])
 
@@ -148,36 +150,29 @@ def get_snr(candles, current_price=None):
     if current_price is None:
         current_price = float(recent[0]["close"])
 
-    resistance_above = [
+    # Resistance levels above current price
+    resistance_above = sorted([
         price for price in resistance_zones
         if price > current_price
-    ]
+    ])
 
-    support_below = [
+    # Support levels below current price
+    support_below = sorted([
         price for price in support_zones
         if price < current_price
-    ]
+    ], reverse=True)
 
-    resistance_below = [
-        price for price in resistance_zones
-        if price <= current_price
-    ]
-
-    support_above = [
-        price for price in support_zones
-        if price >= current_price
-    ]
-
+    # Keep existing nearest SNR logic
     resistance = (
-        min(resistance_above)
+        resistance_above[0]
         if resistance_above
-        else max(resistance_below, default=None)
+        else max(resistance_zones, default=None)
     )
 
     support = (
-        max(support_below)
+        support_below[0]
         if support_below
-        else min(support_above, default=None)
+        else min(support_zones, default=None)
     )
 
     if resistance is None or support is None:
@@ -189,9 +184,20 @@ def get_snr(candles, current_price=None):
     return {
         "resistance": resistance,
         "support": support,
+
+        "resistance_1": resistance_above[0] if len(resistance_above) > 0 else None,
+        "resistance_2": resistance_above[1] if len(resistance_above) > 1 else None,
+        "resistance_3": resistance_above[2] if len(resistance_above) > 2 else None,
+
+        "support_1": support_below[0] if len(support_below) > 0 else None,
+        "support_2": support_below[1] if len(support_below) > 1 else None,
+        "support_3": support_below[2] if len(support_below) > 2 else None,
+
         "resistance_zones": resistance_zones,
         "support_zones": support_zones
     }
+
+
 
 
 
