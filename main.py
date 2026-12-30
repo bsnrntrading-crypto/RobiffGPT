@@ -1148,8 +1148,7 @@ async def telegram(request: Request):
     chat_id = (msg.get("chat") or {}).get("id")
 
     command = (msg.get("text") or "").strip()
-
-    
+    print(f"TELEGRAM COMMAND RECEIVED: {command}")
     
     if TOKEN and chat_id:
         if command == "/stopauto":
