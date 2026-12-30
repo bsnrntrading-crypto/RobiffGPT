@@ -225,10 +225,10 @@ def get_snr(candles, current_price=None):
         "support_3": support_levels_near[2] if len(support_levels_near) > 2 else None,
 
         "resistance_zones": resistance_zones,
-        "support_zones": support_zones
+        "support_zones": support_zones,
+        "broken_support": broken_support,
+        "retest_resistance": retest_resistance
     }
-
-
 
 
 
