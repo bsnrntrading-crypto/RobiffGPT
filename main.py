@@ -205,7 +205,13 @@ def get_snr(candles, current_price=None):
         key=lambda price: abs(price - current_price)
     )
 
-    
+    broken_support = None
+
+    if recent[0]["close"] < support:
+        broken_support = support
+
+    retest_resistance = broken_support
+
     return {
         "resistance": resistance,
         "support": support,
