@@ -975,7 +975,7 @@ async def run_scan(chat_id=None):
         
         
         current_price = float(h1[0]["close"])
-        if snr["resistance"] is not None and snr["support"] is not None:
+        if snr is not None and snr["resistance"] is not None and snr["support"] is not None:
             zone_range = snr["resistance"] - snr["support"]
         else:
             zone_range = None
