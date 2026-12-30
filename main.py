@@ -11,6 +11,7 @@ from contextlib import asynccontextmanager
 previous_checks = {}
 previous_direction = {}
 AUTO_CHAT_ID = None
+AUTO_SCAN_ENABLED = True
 HISTORY_FILE = "signal_history.json"
 from fastapi import FastAPI
 app = FastAPI(title="RobiffGPT")
