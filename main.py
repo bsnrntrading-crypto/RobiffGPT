@@ -1153,77 +1153,24 @@ async def telegram(request: Request):
     
     
     if TOKEN and chat_id:
-        global AUTO_SCAN_ENABLED
-
-        if command.startswith("/stopauto"):
+        if command == "/stopauto":
             AUTO_SCAN_ENABLED = False
             reply = "Automatic scanning OFF. Manual /scan still works."
 
-        elif command.startswith("/startauto"):
+        elif command == "/startauto":
             AUTO_SCAN_ENABLED = True
             reply = "Automatic scanning ON."
 
         elif command.startswith("/start"):
-            reply = (
-                "🤖 Welcome to RobiffGPT!\n\n"
-                "Your Forex Strategy Scanner is ready.\n\n"
-                "📊 /scan - Scan the market\n"
-                "📈 /signals - View latest signals\n"
-                "📜 /history - Previous signals\n"
-                "⚙️ /strategy - View your strategy\n"
-                "⏹ /stopauto - Stop automatic scanning\n"
-                "▶️ /startauto - Start automatic scanning\n"
-                "❓ /help - Help"
-            )
+            reply = "Welcome to RobiffGPT! Send /help for commands."
 
-        elif command.startswith("/id"):
-            reply = f"Your Telegram chat ID: {chat_id}"
-
-        elif command.startswith("/history"):
-            history = load_history()
-
-            if history:
-                reply = "📜 ROBIFFGPT SIGNAL HISTORY\n\n"
-
-                for i, item in enumerate(history[-10:], 1):
-                    if isinstance(item, dict):
-                        report = item.get("report", "")
-                        scan_time = item.get("time", "Unknown time")
-
-                        lines = report.splitlines()
-
-                        direction = next(
-                            (line for line in lines if line.startswith("Direction:")),
-                            "Direction: Unknown"
-                        )
-
-                        confluence = next(
-                            (line for line in lines if line.startswith("CONFLUENCES CONFIRMED:")),
-                            "CONFLUENCES CONFIRMED: Unknown"
-                        )
-
-                        signal = next(
-                            (line for line in lines if line.startswith("SIGNAL:")),
-                            "SIGNAL: Unknown"
-                        )
-
-                        reply += (
-                            f"{i}. XAUUSD\n"
-                            f"Time: {scan_time}\n"
-                            f"{direction}\n"
-                            f"{confluence}\n"
-                            f"{signal}\n\n"
-                        )
-            else:
-                reply = "No previous signals recorded yet."
-
-        elif command.startswith("/status"):
+        elif command == "/status":
             reply = (
                 "RobiffGPT is online.\n"
                 f"Automatic scanning: {'ON' if AUTO_SCAN_ENABLED else 'OFF'}"
             )
 
-        elif command.startswith("/scan"):
+        elif command == "/scan":
             reply = "Scanning 8 markets. Please wait..."
             await send_message(chat_id, reply)
 
@@ -1238,10 +1185,9 @@ async def telegram(request: Request):
 
             reply = "Multi-pair scan completed."
 
-        elif command.startswith("/help"):
+        elif command == "/help":
             reply = (
-                "Commands:\n/start\n/id\n/status\n/scan\n"
-                "/signals\n/history\n/strategy\n"
+                "Commands:\n/start\n/status\n/scan\n"
                 "/stopauto\n/startauto\n/help"
             )
 
