@@ -780,7 +780,7 @@ async def run_scan(chat_id=None, symbol="XAUUSD"):
             setup_quality = "NO SETUP"
 
         for name, passed in checks:
-            if passed and not previous_checks.get(name, False):
+            if passed and not previous_checks.get(symbol, {}).get(name, False):
                 alert = (
                     f"🔔 ROBIFFGPT NEW CONFIRMATION\n\n"
                     f"Pair: {symbol}\n"
