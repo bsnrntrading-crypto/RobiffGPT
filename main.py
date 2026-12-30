@@ -749,7 +749,7 @@ async def run_scan(chat_id=None, symbol="XAUUSD"):
         global previous_checks, previous_direction
 
         
-        if previous_direction and direction and direction != previous_direction:
+        if previous_direction.get(symbol) and direction and direction != previous_direction.get(symbol):
             alert = (
                 f"⚠️ ROBIFFGPT SETUP INVALIDATION\n\n"
                 f"Pair: {symbol}\n"
@@ -762,7 +762,7 @@ async def run_scan(chat_id=None, symbol="XAUUSD"):
                 await send_message(chat_id, alert)
 
         if direction:
-            previous_direction = direction
+            previous_direction[symbol] = direction
 
         
         confirmed_count = sum(1 for name, passed in checks if passed)
