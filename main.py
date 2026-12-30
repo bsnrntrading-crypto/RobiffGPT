@@ -1080,6 +1080,10 @@ async def run_scan(chat_id=None, symbol="XAUUSD"):
 async def automatic_scanner():
     while True:
         try:
+            if not AUTO_SCAN_ENABLED:
+                await asyncio.sleep(10)
+                continue
+
             report = await run_scan()
             scan_time = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
             history = load_history()
