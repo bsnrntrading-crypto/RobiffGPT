@@ -187,9 +187,17 @@ def get_snr(candles, current_price=None):
         )
     )
     if resistance is None or support is None:
+        print("SNR DEBUG: Missing resistance or support")
+        print("Resistance:", resistance)
+        print("Support:", support)
+        print("Resistance zones:", resistance_zones)
+        print("Support zones:", support_zones)
         return None
 
     if support >= resistance:
+        print("SNR DEBUG: Support >= Resistance")
+        print("Resistance:", resistance)
+        print("Support:", support)
         return None
 
     return {
