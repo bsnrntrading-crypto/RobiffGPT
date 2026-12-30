@@ -1207,7 +1207,15 @@ async def telegram(request: Request):
 
 
         
-        elif command.startswith("/status"):
+        elif command.startswith("/stopauto"):
+                    AUTO_SCAN_ENABLED = False
+                    reply = "Automatic scanning OFF. Manual /scan still works."
+
+               elif command.startswith("/startauto"):
+                   AUTO_SCAN_ENABLED = True
+                   reply = "Automatic scanning ON."
+
+               elif command.startswith("/status"):
             reply = "RobiffGPT is online. Manual scanning is enabled."
 
         elif command.startswith("/scan"):
