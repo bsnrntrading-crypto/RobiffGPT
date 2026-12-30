@@ -156,46 +156,46 @@ def get_snr(candles, current_price=None):
     if current_price is None:
         current_price = float(recent[0]["close"])
 
-    # Resistance levels above current price
-    resistance_above = sorted([
-        zone["price"] for zone in resistance_zones
-        if zone["price"] > current_price
-    ])
+    # Select nearest H4 resistance and support zones
 
-    support_below = sorted([
-        zone["price"] for zone in support_zones
-    ], reverse=True)
+    all_resistance = sorted(
+        [zone["price"] for zone in resistance_zones]
+    )
 
-    # Keep existing nearest SNR logic
-    
+    all_support = sorted(
+        [zone["price"] for zone in support_zones]
+    )
+
+    resistance_above = [
+        price for price in all_resistance
+        if price > current_price
+    ]
+
+    support_below = [
+        price for price in all_support
+        if price < current_price
+    ]
+
     resistance = (
         resistance_above[0]
         if resistance_above
-        else max(
-            [zone["price"] for zone in resistance_zones],
-            default=None
-            )
+        else (all_resistance[-1] if all_resistance else None)
     )
-
 
     support = (
-        support_below[0]
+        support_below[-1]
         if support_below
-        else min(
-            [zone["price"] for zone in support_zones],
-            default=None
-        )
+        else (all_support[0] if all_support else None)
     )
+
     if resistance is None or support is None:
-        print("SNR DEBUG: Missing resistance or support")
-        print("Resistance:", resistance)
-        print("Support:", support)
+        print("SNR DEBUG: No valid zones")
         print("Resistance zones:", resistance_zones)
         print("Support zones:", support_zones)
         return None
 
     if support >= resistance:
-        print("SNR DEBUG: Support >= Resistance")
+        print("SNR DEBUG: Invalid SNR pair")
         print("Resistance:", resistance)
         print("Support:", support)
         return None
