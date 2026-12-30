@@ -199,7 +199,13 @@ def get_snr(candles, current_price=None):
         print("Resistance:", resistance)
         print("Support:", support)
         return None
+    
+    support_levels_near = sorted(
+        all_support,
+        key=lambda price: abs(price - current_price)
+    )
 
+    
     return {
         "resistance": resistance,
         "support": support,
@@ -208,9 +214,9 @@ def get_snr(candles, current_price=None):
         "resistance_2": resistance_above[1] if len(resistance_above) > 1 else None,
         "resistance_3": resistance_above[2] if len(resistance_above) > 2 else None,
 
-        "support_1": support_below[0] if len(support_below) > 0 else None,
-        "support_2": support_below[1] if len(support_below) > 1 else None,
-        "support_3": support_below[2] if len(support_below) > 2 else None,
+        "support_1": support_levels_near[0] if len(support_levels_near) > 0 else None,
+        "support_2": support_levels_near[1] if len(support_levels_near) > 1 else None,
+        "support_3": support_levels_near[2] if len(support_levels_near) > 2 else None,
 
         "resistance_zones": resistance_zones,
         "support_zones": support_zones
