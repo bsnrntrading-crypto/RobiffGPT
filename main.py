@@ -1144,6 +1144,7 @@ def save_history(history):
 
 @app.post("/telegram/webhook")
 async def telegram(request: Request):
+    global AUTO_SCAN_ENABLED
     data = await request.json()
     msg = data.get("message", {})
     chat_id = (msg.get("chat") or {}).get("id")
