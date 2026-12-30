@@ -520,10 +520,8 @@ def detect_ifvg(candles):
 
 
 
-async def run_scan(chat_id=None):
-    results = ["ROBIFFGPT XAUUSD STRATEGY SCAN"]
-
-    symbol = "XAUUSD"
+async def run_scan(chat_id=None, symbol="XAUUSD"):
+    results = [f"ROBIFFGPT {symbol} STRATEGY SCAN"]
 
     try:
         h4 = await get_candles(symbol, "4h")
