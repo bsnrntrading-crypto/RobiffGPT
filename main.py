@@ -162,10 +162,8 @@ def get_snr(candles, current_price=None):
         if zone["price"] > current_price
     ])
 
-    # Support levels below current price
     support_below = sorted([
         zone["price"] for zone in support_zones
-        if zone["price"] < current_price
     ], reverse=True)
 
     # Keep existing nearest SNR logic
