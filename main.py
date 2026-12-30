@@ -1147,23 +1147,34 @@ async def telegram(request: Request):
     command = (msg.get("text") or "").strip()
 
     
+    
     if TOKEN and chat_id:
-        if command.startswith("/start"):
+        global AUTO_SCAN_ENABLED
+
+        if command.startswith("/stopauto"):
+            AUTO_SCAN_ENABLED = False
+            reply = "Automatic scanning OFF. Manual /scan still works."
+
+        elif command.startswith("/startauto"):
+            AUTO_SCAN_ENABLED = True
+            reply = "Automatic scanning ON."
+
+        elif command.startswith("/start"):
             reply = (
-    "🤖 Welcome to RobiffGPT!\n\n"
-    "Your Forex Strategy Scanner is ready.\n\n"
-    "📊 /scan - Scan the market\n"
-    "📈 /signals - View latest signals\n"
-    "📜 /history - Previous signals\n"
-    "⚙️ /strategy - View your strategy\n"
-    "❓ /help - Help"
-)
+                "🤖 Welcome to RobiffGPT!\n\n"
+                "Your Forex Strategy Scanner is ready.\n\n"
+                "📊 /scan - Scan the market\n"
+                "📈 /signals - View latest signals\n"
+                "📜 /history - Previous signals\n"
+                "⚙️ /strategy - View your strategy\n"
+                "⏹ /stopauto - Stop automatic scanning\n"
+                "▶️ /startauto - Start automatic scanning\n"
+                "❓ /help - Help"
+            )
 
         elif command.startswith("/id"):
             reply = f"Your Telegram chat ID: {chat_id}"
 
-
-    
         elif command.startswith("/history"):
             history = load_history()
 
@@ -1199,38 +1210,22 @@ async def telegram(request: Request):
                             f"{confluence}\n"
                             f"{signal}\n\n"
                         )
-                    else:
-                        continue
-
             else:
                 reply = "No previous signals recorded yet."
 
-
-        
-        elif command.startswith("/stopauto"):
-                    AUTO_SCAN_ENABLED = False
-                    reply = "Automatic scanning OFF. Manual /scan still works."
-
-               elif command.startswith("/startauto"):
-                   AUTO_SCAN_ENABLED = True
-                   reply = "Automatic scanning ON."
-
-               elif command.startswith("/status"):
-                   reply = "RobiffGPT is online. Manual scanning is enabled."
+        elif command.startswith("/status"):
+            reply = (
+                "RobiffGPT is online.\n"
+                f"Automatic scanning: {'ON' if AUTO_SCAN_ENABLED else 'OFF'}"
+            )
 
         elif command.startswith("/scan"):
             reply = "Scanning 8 markets. Please wait..."
             await send_message(chat_id, reply)
 
             symbols = [
-                "XAUUSD",
-                "EURUSD",
-                "GBPUSD",
-                "USDJPY",
-                "AUDUSD",
-                "USDCAD",
-                "USDCHF",
-                "NZDUSD"
+                "XAUUSD", "EURUSD", "GBPUSD", "USDJPY",
+                "AUDUSD", "USDCAD", "USDCHF", "NZDUSD"
             ]
 
             for symbol in symbols:
@@ -1238,32 +1233,19 @@ async def telegram(request: Request):
                 await send_message(chat_id, report)
 
             reply = "Multi-pair scan completed."
-            
-        elif command.startswith("/history"):
-            if os.path.exists(HISTORY_FILE):
-                with open(HISTORY_FILE, "r") as file:
-                    history = json.load(file)
 
-                if history:
-                    reply = "ROBIFFGPT RECENT SCAN HISTORY\n\n"
-
-                    for item in history[-5:]:
-                        reply += item["time"] + "\n"
-                        reply += item["report"] + "\n\n"
-                else:
-                    reply = "No scan history yet."
-            else:
-                reply = "No scan history yet."
         elif command.startswith("/help"):
-            reply = "Commands:\n/start\n/id\n/status\n/scan\n/history\n/help"
+            reply = (
+                "Commands:\n/start\n/id\n/status\n/scan\n"
+                "/signals\n/history\n/strategy\n"
+                "/stopauto\n/startauto\n/help"
+            )
 
         else:
             reply = "Unknown command. Send /help."
 
-
         await send_message(chat_id, reply)
 
-    return {"ok": True}
 
 
     
