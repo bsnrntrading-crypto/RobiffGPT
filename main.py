@@ -1210,9 +1210,25 @@ async def telegram(request: Request):
             reply = "RobiffGPT is online. Manual scanning is enabled."
 
         elif command.startswith("/scan"):
-            reply = "Scanning EURUSD and XAUUSD. Please wait..."
+            reply = "Scanning 8 markets. Please wait..."
             await send_message(chat_id, reply)
-            reply = await run_scan(chat_id)
+
+            symbols = [
+                "XAUUSD",
+                "EURUSD",
+                "GBPUSD",
+                "USDJPY",
+                "AUDUSD",
+                "USDCAD",
+                "USDCHF",
+                "NZDUSD"
+            ]
+
+            for symbol in symbols:
+                report = await run_scan(chat_id, symbol)
+                await send_message(chat_id, report)
+
+            reply = "Multi-pair scan completed."
             
         elif command.startswith("/history"):
             if os.path.exists(HISTORY_FILE):
