@@ -1081,10 +1081,17 @@ async def automatic_scanner():
     while True:
         try:
             if not AUTO_SCAN_ENABLED:
-                await asyncio.sleep(10)
+                print("Automatic scanner is OFF")
+                await asyncio.sleep(5)
                 continue
 
             report = await run_scan()
+
+            if not AUTO_SCAN_ENABLED:
+                print("Scan finished but automatic alerts are OFF")
+                await asyncio.sleep(5)
+                continue
+
             scan_time = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
             history = load_history()
             history.append(f"[{scan_time}]\n{report}")
@@ -1092,28 +1099,19 @@ async def automatic_scanner():
 
             print(report)
 
-            
-            if "SIGNAL: BUY" in report or "SIGNAL: SELL" in report:
-                history = load_history()
-
+            if AUTO_SCAN_ENABLED and (
+                "SIGNAL: BUY" in report or "SIGNAL: SELL" in report
+            ):
                 signal_key = report.strip()
 
                 if signal_key not in previous_signals:
                     previous_signals.add(signal_key)
 
-                    history.append(
-                        f"{signal_key}"
-                    )
-
-                    save_history(history)
-
-                    if CHAT_ID:
+                    if CHAT_ID and AUTO_SCAN_ENABLED:
                         await send_message(
                             CHAT_ID,
                             "ROBIFFGPT AUTOMATIC ALERT\n\n" + report
                         )
-
-
 
         except Exception as error:
             print(f"Scanner error: {error}")
