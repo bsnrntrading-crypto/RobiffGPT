@@ -999,23 +999,33 @@ async def run_scan(chat_id=None, symbol="XAUUSD"):
         else:
             zone_range = None
 
+        
         if zone_range is not None and zone_range > 0:
-            resistance_distance = (
-                snr["resistance"] - current_price
-            ) / zone_range * 100
+            resistance = snr["resistance"]
+            support = snr["support"]
 
-            support_distance = (
-                current_price - snr["support"]
-            ) / zone_range * 100
-
-            if resistance_distance <= 20:
-                market_view = "Price is near H4 resistance."
-            elif support_distance <= 20:
-                market_view = "Price is near H4 support."
+            if current_price > resistance:
+                market_view = "Price is ABOVE H4 resistance - bullish breakout."
+            elif current_price < support:
+                market_view = "Price is BELOW H4 support - bearish breakout."
             else:
-                market_view = "Price is in the middle of the H4 SNR zone."
+                resistance_distance = (
+                    resistance - current_price
+                ) / zone_range * 100
+
+                support_distance = (
+                    current_price - support
+                ) / zone_range * 100
+
+                if resistance_distance <= 20:
+                    market_view = "Price is near H4 resistance."
+                elif support_distance <= 20:
+                    market_view = "Price is near H4 support."
+                else:
+                    market_view = "Price is in the middle of the H4 SNR zone."
         else:
             market_view = "H4 SNR zone is invalid."
+
 
         late_entry_warning = "No late-entry warning."
         
