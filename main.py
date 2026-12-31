@@ -570,6 +570,8 @@ async def run_scan(chat_id=None, symbol="XAUUSD"):
             f"\nH4 Support 1: {snr['support_1']}"
             f"\nH4 Support 2: {snr['support_2']}"
             f"\nH4 Support 3: {snr['support_3']}"
+            f"\nBroken H4 Support: {snr.get('broken_support')}"
+            f"\nRetest Resistance: {snr.get('retest_resistance')}"
             f"\nH1 Open: {float(h1[0]['open'])}"
             f"\nH1 High: {float(h1[0]['high'])}"
             f"\nH1 Low: {float(h1[0]['low'])}"
