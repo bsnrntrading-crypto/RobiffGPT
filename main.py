@@ -733,6 +733,27 @@ async def run_scan(chat_id=None, symbol="XAUUSD"):
                     trade_levels = None
 
 
+                if entry is not None and stop_loss is not None:
+                    latest_m5_close = float(m5[1]["close"])
+
+                    entry_distance = abs(latest_m5_close - entry)
+
+                    if "XAU" in symbol.upper():
+                        max_entry_distance = 5.0
+                    elif "JPY" in symbol.upper():
+                        max_entry_distance = 0.10
+                    else:
+                        max_entry_distance = 0.0010
+
+                    if entry_distance <= max_entry_distance:
+                        trade_levels = calculate_trade_levels(
+                            entry,
+                            stop_loss,
+                            direction
+                        )
+                    else:
+                        trade_levels = None
+
         
         checks = [
             ("H4 SNR (50-candle swing zones)", snr_ok),
