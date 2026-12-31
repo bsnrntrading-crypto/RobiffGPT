@@ -442,21 +442,31 @@ def get_sweep_levels(candles, direction):
 
 
 
+
 def calculate_trade_levels(entry, stop_loss, direction):
     if entry is None or stop_loss is None:
         return None
 
-    risk = abs(entry - stop_loss)
-
-    if risk <= 0:
+    try:
+        entry = float(entry)
+        stop_loss = float(stop_loss)
+    except (TypeError, ValueError):
         return None
 
     if direction == "BUY":
+        if stop_loss >= entry:
+            return None
+
+        risk = entry - stop_loss
         tp1 = entry + risk
         tp2 = entry + (2 * risk)
         breakeven_trigger = tp1
 
     elif direction == "SELL":
+        if stop_loss <= entry:
+            return None
+
+        risk = stop_loss - entry
         tp1 = entry - risk
         tp2 = entry - (2 * risk)
         breakeven_trigger = tp1
@@ -475,6 +485,7 @@ def calculate_trade_levels(entry, stop_loss, direction):
         "breakeven_trigger": breakeven_trigger,
         "rr": "1:2"
     }
+
 
 
 
