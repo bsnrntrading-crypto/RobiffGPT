@@ -880,11 +880,17 @@ async def run_scan(chat_id=None, symbol="XAUUSD"):
         )
 
         if entry_ready:
-            entry_status = "READY - ENTRY CONDITIONS MET"
+            if direction == "BUY":
+                entry_status = "READY - BUY BREAKOUT ENTRY"
+            elif direction == "SELL":
+                entry_status = "READY - SELL BREAKOUT ENTRY"
+
         elif entry_distance_blocked:
             entry_status = "WAIT - ENTRY TOO FAR FROM REFERENCE PRICE"
+
         elif direction in ("BUY", "SELL"):
             entry_status = "WAITING - SETUP NOT COMPLETE"
+
         else:
             entry_status = "WAITING - DIRECTION NOT CONFIRMED"
 
